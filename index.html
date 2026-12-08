@@ -12,18 +12,18 @@
    IDEA: an annotated specimen board: one ring, five views on a centre line, callouts pulled out to either side.
    PICTURE: the five ring views from the Figma file, with #d9d9d9 dots and white arrows to rounded #d9d9d9 panels.
    COLOUR and TYPE: #181818 ground, silver, #d9d9d9 dots and panels, white arrows. Inter.
-   LAYOUT: the 1391px Figma frame, scaled down to fit; below 900px the panel opens under its ring. */
+   LAYOUT: the 1391px Figma frame, scaled down to fit; below 700px the rings move left and panels open to their right. */
 :root{color-scheme:dark;--bg:#181818;--panel:#d9d9d9;--ink:#181818;--mute:#4f4f4f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:#eee;font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.wrap{margin:0 auto;position:relative}
-.frame{position:absolute;left:0;top:0;width:1391px;transform-origin:0 0}
+.wrap{margin:0 auto;position:relative;max-width:1391px}
+.frame{position:relative;width:100%}
 .ring{position:absolute}
 .ring img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
-.wires{position:absolute;inset:0;width:1391px;pointer-events:none;overflow:visible}
+.wires{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible}
 .wires path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wires .draw{animation:fade .35s ease-out both}
 @keyframes fade{from{opacity:0}}
@@ -50,15 +50,7 @@ button,input{font:inherit;color:inherit}
 .tac{margin-top:14px;padding-top:12px;border-top:1px solid #b9b9b9}
 .tac label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
 .tac input{width:100%;min-height:44px;padding:8px 12px;border:1px solid #b5b5b5;border-radius:10px;background:#ececec;font-size:16px;color:var(--ink)}
-@media(max-width:899px){
- .wrap{width:auto!important;height:auto!important;padding:40px 16px 80px}
- .frame{position:static;width:auto;transform:none!important;display:flex;flex-direction:column;align-items:center;gap:64px}
- .ring{position:relative;left:auto!important;top:auto!important;width:calc(var(--w)*1.45)!important;height:auto!important}
- .ring img{height:auto}
- .wires{display:none}
- .panel{position:relative;left:auto!important;top:auto!important;width:100%;max-width:460px;max-height:none;margin-top:-36px}
- .tag{display:none}
-}
+@media(max-width:699px){.tag{display:none}.panel{padding:16px 16px 14px;border-radius:16px}.panel h2{font-size:14px}.panel p{font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.dot::after{animation:none;opacity:.4;transform:scale(1.4)}.panel.anim{animation:none}.wires .draw{animation:none}}
 </style>
 </head>
@@ -110,8 +102,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let tactics={};try{tactics=JSON.parse(localStorage.getItem('ring11:tactics')||'{}')}catch(e){}
 const frame=$('#frame'),wires=$('#wires'),wrap=$('#wrap');
 const open={left:null,right:null};
-const mobile=()=>innerWidth<900;
-
+const narrow=()=>frame.clientWidth<700;   // too tight for panels on both sides: rings move left, panels open to the right
 frame.insertAdjacentHTML('beforeend',RINGS.map(r=>`<div class="ring" id="r-${r.id}" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;--w:${r.w}px"><img src="${r.src}" alt="${r.alt}"></div>`).join(''));
 Q.forEach(d=>{
  const r=RINGS.find(x=>x.id===d.ring);
@@ -127,30 +118,36 @@ function panelHTML(d){
  <div class="tac"><label for="t-${d.id}">Design awareness tactics</label><input id="t-${d.id}" data-tac placeholder="Add the tactics you used here" value="${esc(tactics[d.id]||'')}"></div>`;
 }
 function layout(anim){
- const m=mobile();
- const s=m?1:Math.min(1,innerWidth/1391);
- frame.style.transform=m?'':`scale(${s})`;
+ const W=frame.clientWidth,one=narrow();
+ // ring column: centred with Figma spacing, or pushed to the left edge when narrow
+ const sc=one?Math.min(1,W*.4/179):1;
+ const colL=one?14:W/2-89.5,colR=colL+179*sc,top=one?40:89;
+ RINGS.forEach(r=>{const el=document.getElementById('r-'+r.id);el.style.left=colL+(r.x-607)*sc+'px';el.style.top=top+(r.y-89)*sc+'px';el.style.width=r.w*sc+'px';el.style.height=r.h*sc+'px'});
+ const pos=d=>{const r=RINGS.find(x=>x.id===d.ring);return[colL+(d.dot[0]-607)*sc,top+(d.dot[1]-89)*sc]};
  document.querySelectorAll('.panel').forEach(p=>p.remove());wires.innerHTML='';
  document.querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-expanded',open.left===b.dataset.id||open.right===b.dataset.id));
- let H=1127;
+ let H=top+(1127-89)*sc;
  ['left','right'].forEach(side=>{
   const d=Q.find(x=>x.id===open[side]);if(!d)return;
+  const [sx,sy]=pos(d),toRight=one||side==='right';
+  // panel width and gap shrink with the screen; Figma values are 329px wide and 206px from the rings
+  let pw,px;
+  if(one){px=colR+40;pw=W-px-12}
+  else{const room=colL-16;pw=Math.min(329,room-56);const gap=Math.min(206,room-pw);px=toRight?colR+gap:colL-gap-pw}
+  const py=Math.max(8,toRight?sy-(one?40:75):sy+16);
   const p=document.createElement('section');p.className='panel'+(d.id===anim?' anim':'');p.dataset.id=d.id;p.dataset.side=side;p.setAttribute('aria-live','polite');p.innerHTML=panelHTML(d);
-  if(m){document.getElementById('r-'+d.ring).after(p);return}
-  // Figma rules: right panel at x 997, 75px above its dot; left panel at x 72, 16px below its dot
-  const x=side==='right'?997:72,y=side==='right'?d.dot[1]-75:d.dot[1]+16;
-  p.style.left=x+'px';p.style.top=y+'px';frame.appendChild(p);
-  const ph=p.offsetHeight;H=Math.max(H,y+ph+60);
-  const ex=side==='right'?x-35:x+329+33,ey=y+Math.min(side==='right'?49:63,ph-24);
-  const [sx,sy]=d.dot,ang=Math.atan2(ey-sy,ex-sx),hx=10*Math.cos(ang),hy=10*Math.sin(ang),px=6*Math.sin(ang),py=-6*Math.cos(ang);
-  const len=Math.hypot(ex-sx,ey-sy)+30;
-  wires.insertAdjacentHTML('beforeend',`<path class="${d.id===anim?'draw':''}" style="--len:${len}" d="M${sx} ${sy}L${ex} ${ey}M${ex-hx+px} ${ey-hy+py}L${ex} ${ey}L${ex-hx-px} ${ey-hy-py}"/>`);
+  p.style.left=px+'px';p.style.top=py+'px';p.style.width=pw+'px';frame.appendChild(p);
+  const ph=p.offsetHeight;H=Math.max(H,py+ph+40);
+  const off=Math.min(35,Math.max(10,(toRight?px-sx:sx-px-pw)*.17));
+  const ex=toRight?px-off:px+pw+off,ey=py+Math.min(toRight?49:63,ph-24);
+  const ang=Math.atan2(ey-sy,ex-sx),hx=10*Math.cos(ang),hy=10*Math.sin(ang),qx=6*Math.sin(ang),qy=-6*Math.cos(ang);
+  wires.insertAdjacentHTML('beforeend',`<path class="${d.id===anim?'draw':''}" d="M${sx} ${sy}L${ex} ${ey}M${ex-hx+qx} ${ey-hy+qy}L${ex} ${ey}L${ex-hx-qx} ${ey-hy-qy}"/>`);
  });
- if(!m){frame.style.height=H+'px';wires.style.height=H+'px';wrap.style.width=1391*s+'px';wrap.style.height=H*s+'px'}
+ frame.style.height=H+'px';wires.style.height=H+'px';
 }
 function toggle(id){
  const d=Q.find(x=>x.id===id);
- if(mobile()){const was=open.left===id||open.right===id;open.left=open.right=null;if(!was)open[d.side]=id}
+ if(narrow()){const was=open.left===id||open.right===id;open.left=open.right=null;if(!was)open[d.side]=id}
  else open[d.side]=open[d.side]===id?null:id;
  layout(id);
  const p=document.querySelector(`.panel[data-id="${id}"]`);
@@ -162,7 +159,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.matches('[data-tac]')){tactics[e.target.closest('.panel').dataset.id]=e.target.value;try{localStorage.setItem('ring11:tactics',JSON.stringify(tactics))}catch(err){}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const p=document.activeElement.closest&&document.activeElement.closest('.panel');if(p){open[p.dataset.side]=null;layout()}}});
-let was=mobile(),lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;if(mobile()!==was&&mobile()&&open.left&&open.right)open.left=null;was=mobile();layout()});
+let was=narrow(),lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;if(narrow()&&!was&&open.left&&open.right)open.left=null;was=narrow();layout()});
 layout();
 }
 </script>

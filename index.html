@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Eleventh Thing: A Graduation Signet Ring</title>
-<meta name="claude:search" content="An editable fill-in template for an interactive digital essay that treats a graduation signet ring as an archaeological object for a design history course. It moves from an annotated board of the ring, where dots open panels on six questions, through a focused genealogy of seals and signets, readings of the ring as a public sign, a comparison of wax seals and digital credentials, the ring's making and materials, and its possible afterlives. Every section holds slots the student types into, saying what to write, what evidence to gather, and which rubric criterion it answers; a preview hides the prompts. Dark, restrained, editorial, like a museum research exhibition.">
+<meta name="claude:search" content="An editable fill-in template for an interactive digital essay that treats a graduation signet ring as an archaeological object for a design history course. It moves from an annotated board of the ring, where dots open panels on six questions, through a focused genealogy of seals and signets, readings of the ring as a public sign, a comparison of wax seals and digital credentials, the ring's making and materials, and its possible afterlives. A colour-coded key in the top bar shows the six course questions, the design tactics and the rubric; every piece of writing is tagged with the ones it answers, and pressing a key item highlights them. Dark, restrained, editorial, like a museum research exhibition.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a research exhibition, not a jewellery advert: restrained, close-looking, honest about what is not known.
-   IDEA: an archaeologist's object file: the annotated specimen board from the Figma frame, then the file's sections, each section a set of editable slots tied to the rubric.
+   IDEA: an archaeologist's object file: the annotated specimen board from the Figma frame, then the file's sections, each section a set of editable slots tagged by question, tactic and rubric.
    PICTURE: the ring's five views stacked on a centre line, with dots and arrows out to panels (the person's own Figma design).
-   COLOUR and TYPE: #181818 ground, silver greys, #d9d9d9 panels, white arrows; six rubric colours; dashed slots mark what to write. Newsreader for reading, Inter for labels.
+   COLOUR and TYPE: #181818 ground, silver greys, #d9d9d9 panels, white arrows; a colour per course question, a lettered colour per tactic, grey R chips for the rubric. Newsreader for reading, Inter for labels.
    LAYOUT: one long vertical scroll, sections of 680px reading measure, the ring board full width; a section bar along the top. */
 :root{color-scheme:dark;--bg:#181818;--bg2:#202020;--ink:#e9e9e6;--mute:#a2a29e;--line:#333;--panel:#d9d9d9;--pink:#181818;--pmute:#4f4f4f;
  --obs:#8fbf9a;--src:#8fb3d9;--int:#d9c58f;--hyp:#c79ad9;--unk:#e08a7a}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
+html{scroll-padding-top:110px}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Newsreader,Georgia,serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -45,10 +45,6 @@ p{margin:0 0 16px}
 .ev{display:inline-flex;align-items:center;gap:6px;font:500 12.5px/1 Inter,sans-serif;color:var(--mute);border:1px solid #3a3a3a;border-radius:999px;padding:4px 9px 4px 7px;margin:0 2px;vertical-align:2px;white-space:nowrap}
 .ev::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
 .ev.obs{--c:var(--obs)}.ev.src{--c:var(--src)}.ev.int{--c:var(--int)}.ev.hyp{--c:var(--hyp)}.ev.unk{--c:var(--unk)}
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
-.legend button{border:1px solid #3a3a3a;background:none;border-radius:999px;padding:0;cursor:pointer}
-.legend button[aria-pressed=true]{background:#ffffff14;border-color:#777}
-.legend .ev{border:0;margin:0;padding:9px 12px 9px 10px;font-size:13.5px;color:var(--ink)}
 /* hero */
 .hero{padding:72px max(5vw,18px) 24px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;max-width:1180px;margin:0 auto}
 .hero img{width:100%;max-width:358px;display:block;margin:auto;filter:drop-shadow(0 30px 40px #000)}
@@ -160,9 +156,6 @@ footer{padding:40px max(5vw,18px) 80px;border-top:1px solid var(--line);margin-t
 .tpl .h{font:600 12.5px Inter,sans-serif;color:var(--mute);margin:8px 0 2px;text-transform:uppercase;letter-spacing:.04em}
 .tpl ul{margin:0 0 6px;padding-left:18px;color:#c9c9c5}
 .tpl li{margin:0 0 2px}
-.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.rb{display:inline-flex;align-items:center;font:600 12px/1 Inter,sans-serif;border-radius:999px;padding:5px 9px;color:#111;background:var(--c)}
-.rb.r1{--c:#8fbf9a}.rb.r2{--c:#8fb3d9}.rb.r3{--c:#d9c58f}.rb.r4{--c:#c79ad9}.rb.r5{--c:#e08a7a}.rb.r6{--c:#e6e6e6}
 .mt{display:inline-flex;align-items:center;font:500 12px/1 Inter,sans-serif;border:1px solid #444;border-radius:999px;padding:4px 9px;color:var(--mute)}
 .tpl.light{background:#e6e6e4;border-color:#9a9a9a;color:#222}
 .tpl.light .tl{color:#111}.tpl.light .tl::before,.tpl.light .h{color:#555}
@@ -172,17 +165,10 @@ footer{padding:40px max(5vw,18px) 80px;border-top:1px solid var(--line);margin-t
 .catout{padding:14px}.catout .tpl{margin:0}
 .guide{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;border:1px solid var(--line);border-radius:20px;padding:24px 28px}
 .guide p{font-size:17px}
-.legend button{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;font:500 14px Inter,sans-serif;color:var(--ink);min-height:40px}
-.legend li{list-style:none}
-.legend{flex-direction:column;align-items:flex-start;gap:6px}
 .evkey{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:14px/1.4 Inter,sans-serif;color:#c9c9c5}
 .evkey .ev{margin-right:8px}
-body.focus .tpl:not(.hit){opacity:.28}
-body.focus .rb:not(.hit){opacity:.35}
-.keep .meta{margin-top:8px}
 .cmp td.w{font-style:italic}
 .cmp caption{caption-side:bottom;text-align:left;padding-top:12px}
-.cmp caption .rb{margin-left:4px}
 .who .w{display:block;font:15px/1.5 Inter,sans-serif}
 .scene .tpl{margin-bottom:12px}
 @media(max-width:899px){.guide{grid-template-columns:1fr;gap:16px;padding:18px}}
@@ -190,10 +176,7 @@ body.focus .rb:not(.hit){opacity:.35}
 .time>li{position:relative;padding:0 0 26px 26px}
 .time>li::before{content:"";position:absolute;left:-6px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1.5px solid #cfcfcb}
 .keep>div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}
-.rb.r6{box-shadow:inset 0 0 0 1px #777}
-body.focus [data-r]:not(.hit){opacity:.28}
-.rnote{margin:12px 0 0}.rnote .rb{margin-left:4px}
-.cmp caption .rb{margin-left:4px}
+.rnote{margin:12px 0 0}
 /* editable slots */
 .ed{display:block;min-height:3.2em;margin:10px 0 2px;padding:10px 12px;border-radius:10px;background:#111;border:1px solid #3a3a3a;color:var(--ink);font:17px/1.55 Newsreader,Georgia,serif;white-space:pre-wrap;cursor:text;outline:none}
 .ed:focus{border-color:#cfcfcb;box-shadow:0 0 0 3px #ffffff1f}
@@ -214,7 +197,7 @@ body.focus [data-r]:not(.hit){opacity:.28}
 .tools{position:fixed;right:max(2vw,12px);bottom:max(2vw,12px);z-index:30;display:flex;align-items:center;gap:10px;background:#0f0f0fe6;border:1px solid #3a3a3a;border-radius:999px;padding:6px 6px 6px 16px;font-size:13px;color:var(--mute);backdrop-filter:blur(8px)}
 .tools button{min-height:36px;padding:0 16px;border-radius:999px;border:0;background:#d9d9d9;color:#111;font:600 14px Inter,sans-serif;cursor:pointer}
 /* preview: hide the prompts, show only what you wrote */
-.clean .ed,.clean #guide,.clean .rnote,.clean .cmp caption,.clean .tpl>:not(.out),.clean p.note,.clean .tpl .meta{display:none!important}
+.clean .ed,.clean #guide,.clean .rnote,.clean .tpl>:not(.out):not(.tags),.clean p.note{display:none!important}
 .clean .out{display:block}.clean .out.inl{display:inline}
 .clean .tpl{border:0;background:none;padding:0;margin:0 0 6px}
 .clean .tpl.light{background:none}
@@ -225,12 +208,69 @@ body.focus [data-r]:not(.hit){opacity:.28}
 .clean .hd .out:empty::before{content:"(headline)";color:#555}
 .clean .st.none{display:none}
 @media(max-width:699px){.tools{left:12px;right:12px;justify-content:space-between}}
+
+/* ---------- the key: questions (colour pills), tactics (lettered chips), rubric (grey R chips) ---------- */
+:root{--q1:#f2d46b;--q2:#74b9f0;--q3:#b8a1f5;--q4:#f29bc4;--q5:#7fd6a6;--q6:#f0a35e;
+ --tA:#e57373;--tB:#f06292;--tC:#ba68c8;--tD:#9575cd;--tE:#7986cb;--tF:#64b5f6;--tG:#4dd0e1;--tH:#4db6ac;--tI:#81c784;--tJ:#c0ca33;--tK:#ffb74d;--tL:#ff8a65;--tM:#a1887f}
+.qc{display:inline-flex;align-items:center;gap:4px;font:600 12.5px/1 Inter,sans-serif;color:#141414;background:var(--qcol);border:0;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.q1{--qcol:var(--q1)}.q2{--qcol:var(--q2)}.q3{--qcol:var(--q3)}.q4{--qcol:var(--q4)}.q5{--qcol:var(--q5)}.q6{--qcol:var(--q6)}.q0{--qcol:#e6e6e2}
+.tc{display:inline-flex;align-items:center;gap:6px;font:500 12.5px/1 Inter,sans-serif;color:var(--ink);background:#262626;border:1px solid var(--tcol);border-radius:7px;padding:3px 9px 3px 3px;white-space:nowrap}
+.tc b{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:4px;background:var(--tcol);color:#141414;font-weight:700;font-size:11.5px}
+.tA{--tcol:var(--tA)}.tB{--tcol:var(--tB)}.tC{--tcol:var(--tC)}.tD{--tcol:var(--tD)}.tE{--tcol:var(--tE)}.tF{--tcol:var(--tF)}.tG{--tcol:var(--tG)}.tH{--tcol:var(--tH)}.tI{--tcol:var(--tI)}.tJ{--tcol:var(--tJ)}.tK{--tcol:var(--tK)}.tL{--tcol:var(--tL)}.tM{--tcol:var(--tM)}
+.rb{display:inline-flex;align-items:center;gap:6px;font:500 12.5px/1 Inter,sans-serif;color:#cfcfcb;background:transparent;border:1px dashed #6a6a66;border-radius:7px;padding:4px 8px;white-space:nowrap}
+.rb b{font-weight:700;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tags .rb{font-size:12px}
+.tags .tc,.tags .rb{font-size:12px}
+.light .tc,.catout .tc{background:#fff;color:#222}
+.light .rb,.catout .rb{color:#333;border-color:#888}.light .rb b,.catout .rb b{color:#111}
+.panel .tags .rb{white-space:normal}
+.keep>div .tags{margin-bottom:8px}
+/* key bar */
+.key{position:relative;display:flex;align-items:center;gap:8px;padding:6px max(3vw,12px) 8px;overflow-x:auto;scrollbar-width:none;border-top:1px solid #2a2a2a}
+.key .kl{font:600 12.5px Inter,sans-serif;color:var(--mute);flex:none}
+.key .kq{display:flex;gap:6px;flex:none}
+.key button.qc{cursor:pointer;min-height:30px;font-size:12.5px}
+.key button.qc[aria-pressed=true],.key button.tc[aria-pressed=true],.key button.rb[aria-pressed=true]{box-shadow:0 0 0 2px #fff}
+.key .kb{flex:none;min-height:30px;padding:0 12px;border-radius:999px;border:1px solid #4a4a4a;background:none;color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}
+.key .kb[aria-expanded=true]{background:#ffffff1a}
+.key .kb.clr{border-color:#fff}
+.key .kmsg{flex:none;font-size:12.5px;color:var(--mute)}
+.keypop{position:fixed;top:96px;left:max(3vw,12px);z-index:40;width:min(620px,calc(100vw - 24px));background:#202020;border:1px solid #444;border-radius:16px;padding:14px 16px 16px;box-shadow:0 20px 40px #000a}
+.keypop .kh{font:13.5px/1.4 Inter,sans-serif;color:var(--mute);margin:0 0 10px}
+.kgrid{display:flex;flex-wrap:wrap;gap:6px}
+.kgrid button{cursor:pointer;min-height:30px}
+/* section bar dots */
+.qd{display:inline-flex;gap:2px;margin-left:6px}.qd i{width:6px;height:6px;border-radius:50%;background:var(--qcol)}
+.qd .q1{--qcol:var(--q1)}
+/* ring dots take their question's colour */
+.dot::before{background:var(--qc,#d9d9d9)}
+.dot::after{border-color:var(--qc,#d9d9d9)}
+.dot:hover::before,.dot:focus-visible::before{background:var(--qc,#fff);filter:brightness(1.15)}
+.dot[aria-expanded=true]::before{background:var(--qc,#fff)}
+.panel .k .qc{font-size:13px}
+/* highlighting */
+body.focus :is(section,footer,.frame) [data-f]:not(.hit){opacity:.22}
+body.focus .dot:not(.hit){opacity:.3}
+body.focus .dot.hit::before{box-shadow:0 0 0 5px #ffffff55}
+@media(max-width:699px){.keypop{top:100px}}
+@media(max-width:699px){.key .kb{order:-1}.key .kl{order:0}.key .kq{order:1}.key .kmsg{order:2}}
 </style>
 </head>
 <body>
 <header class="bar"><nav class="ui" aria-label="Sections">
  <a href="#top">The signet</a><a href="#object">I. The object</a><a href="#genealogy">II. Genealogy</a><a href="#sign">III. A public sign</a><a href="#old">IV. Old and new</a><a href="#making">V. Making-with</a><a href="#afterlife">VI. Afterlife</a><a href="#contain">What it contains</a><a href="#sources">Sources</a>
-</nav></header>
+</nav>
+ <div class="key ui" id="key" role="group" aria-label="Key">
+  <span class="kl">Questions</span><span class="kq" id="keyq"></span>
+  <button class="kb" type="button" data-more="popt" aria-expanded="false">Tactics A to M</button>
+  <button class="kb" type="button" data-more="popr" aria-expanded="false">Rubric</button>
+  <button class="kb clr" type="button" id="keyclear" hidden>Clear highlight</button>
+  <span class="kmsg" id="keymsg" aria-live="polite"></span>
+  <div class="keypop" id="popt" hidden><p class="kh">Design awareness tactics. Press one to highlight where it is used.</p><div id="keyt" class="kgrid"></div></div>
+  <div class="keypop" id="popr" hidden><p class="kh">The teaching team's evaluation questions. Press one to highlight what answers it.</p><div id="keyr" class="kgrid"></div></div>
+ </div>
+</header>
 <div class="tools ui"><span id="savestat" aria-live="polite">Saved on this device</span><button id="prev" type="button" aria-pressed="false">Preview</button></div>
 
 <section class="hero" id="top">
@@ -248,9 +288,9 @@ body.focus [data-r]:not(.hit){opacity:.28}
  <div class="wide">
   <div class="guide">
    <div>
-    <p class="kick">How to use this template</p>
-    <p>Click any grey text or white box and type. Your writing saves as you go. Each dashed box says what to write, what evidence to gather, and which part of the rubric it answers. Press a rubric item to highlight every slot that addresses it. Press Preview to see the page without the prompts.</p>
-    <ul class="legend ui" id="legend"></ul>
+    <p class="kick">How to read this page</p>
+    <p>Every piece of writing carries a row of tags. The coloured pill is the course question it answers. The lettered chip is the design awareness tactic it uses. The grey R chip is the part of the rubric it addresses. The same key sits in the bar at the top of the page throughout: press any item there to highlight every piece of writing that uses it.</p>
+    <p class="note">To edit: click any white box, grey text or underlined heading and type. Writing saves as you go. Press Preview to hide the prompts; the tags stay so a reader can still see what each part answers.</p>
    </div>
    <div>
     <p class="kick">Tag every claim you write</p>
@@ -311,7 +351,7 @@ body.focus [data-r]:not(.hit){opacity:.28}
   <div class="tpl" data-t="old-intro"></div>
  </div>
  <div class="wide">
-  <table class="cmp" id="cmp" data-r="1 2 3"></table>
+  <div id="cmptags" data-f="q2 q3 tC r1 r2 r3"></div><table class="cmp" id="cmp"></table>
  </div>
  <div class="col" style="margin-top:24px">
   <div class="tpl" data-t="old-out"></div>
@@ -323,12 +363,12 @@ body.focus [data-r]:not(.hit){opacity:.28}
   <p class="kick">V. How the ring is made, and with whom</p>
   <h2 class="hd" data-ed="h-6" data-ph="[Section headline: what the finished ring hides]"></h2>
   <div class="tpl" data-t="make-intro"></div>
-  <ol class="steps ui" id="steps" data-r="1 3"></ol>
-  <p class="rnote note" data-r="1 3">For each step: what happened, your evidence, and a Known or Unknown tag. <span class="rb r1">R1</span><span class="rb r3">R3</span></p>
+  <div data-f="q2 q6 tD tG r1 r3" id="stepswrap"><div id="steptags"></div><ol class="steps ui" id="steps"></ol></div>
+  <p class="rnote note">For each step: what happened, your evidence, and a Known or Unknown tag.</p>
   <h3>Who and what made it</h3>
   <div class="tpl" data-t="make-who"></div>
-  <div class="who" id="who" data-r="2 5"></div>
-  <p class="rnote note" data-r="2 5">One line per collaborator: what they contributed, and what you could not find out. <span class="rb r2">R2</span><span class="rb r5">R5</span></p>
+  <div data-f="q2 q6 tJ tM r2 r5"><div id="whotags"></div><div class="who" id="who"></div></div>
+  <p class="rnote note">One line per collaborator: what they contributed, and what you could not find out.</p>
   <h3>Design log</h3>
   <div class="tpl" data-t="make-log"></div>
  </div>
@@ -340,8 +380,8 @@ body.focus [data-r]:not(.hit){opacity:.28}
   <h2 class="hd" data-ed="h-7" data-ph="[Section headline: what outlasts the moment the ring marks]"></h2>
   <div class="tpl" data-t="after-intro"></div>
   <div class="fut ui" id="fut"></div>
-  <div class="futout" id="futout" aria-live="polite" data-r="1 6"></div>
-  <p class="rnote note" data-r="1 6">Write the three answers for each future, tagged Hypothetical. <span class="rb r1">R1</span><span class="rb r6">R6</span></p>
+  <div data-f="q3 q6 tK r1 r6"><div id="futtags"></div><div class="futout" id="futout" aria-live="polite"></div></div>
+  <p class="rnote note">Write the three answers for each future, tagged Hypothetical.</p>
  </div>
 </section>
 
@@ -437,20 +477,50 @@ const RUB={
  5:'Collaborators disclosed',
  6:'So what, and who cares?'
 };
-$('#legend').innerHTML=Object.entries(RUB).map(([k,t])=>`<li><button data-k="${k}" aria-pressed="false"><span class="rb r${k}">R${k}</span>${t}</button></li>`).join('');
+/* the six course questions, one colour each */
+const QS={
+ 1:{n:'I',name:'Ontology',full:'What is this thing? Where does it end, and what completes it?'},
+ 2:{n:'II',name:'Connection',full:'What is connected? What had to be standardised for it to exist and work?'},
+ 3:{n:'III',name:'Time',full:'What is old in the new and new in the old?'},
+ 4:{n:'IV',name:'Standpoint',full:'Whose point of view? What does it request, allow or refuse, and of whom?'},
+ 5:{n:'V',name:'Experience',full:'How is it sensed, thought, felt, evaluated? What scenes does it stage?'},
+ 6:{n:'VI',name:'Making-with',full:'With whom and with what is it made? What does it become after use?'}
+};
+/* design awareness tactics, lettered as in my working brief */
+const TAC={
+ A:'Counterfactual absence',B:'Empathy',C:'Shock of the old',D:'Open the black box',E:'Follow the connections',F:'Beware function',
+ G:'Itinerary',H:'Total social fact',I:'Sense, think, feel, evaluate',J:'Beware the hand of the designer',K:'What remains?',L:'Follow energy and elements',M:'Making-with'
+};
+const TL={};Object.entries(TAC).forEach(([l,n])=>TL[n]=l);
+const qChip=(q,btn)=>btn?`<button class="qc q${q}" data-f="q${q}" aria-pressed="false" title="${QS[q].full}">${QS[q].n} · ${QS[q].name}</button>`:`<span class="qc q${q}" title="${QS[q].full}">${QS[q].n} · ${QS[q].name}</span>`;
+const tChip=(l,btn)=>btn?`<button class="tc t${l}" data-f="t${l}" aria-pressed="false"><b>${l}</b>${TAC[l]}</button>`:`<span class="tc t${l}"><b>${l}</b>${TAC[l]}</span>`;
+const rChip=(r,btn)=>btn?`<button class="rb" data-f="r${r}" aria-pressed="false"><b>R${r}</b>${RUB[r]}</button>`:`<span class="rb" title="${RUB[r]}"><b>R${r}</b>${RUB[r]}</span>`;
+/* which question(s) each piece of writing answers, and extra tactics */
+const QBY={'open-lede':[1],'open-status':[6],'obj-intro':[1],'gen':[3],'gen-4':[3,6],'gen-intro':[3],'keep':[3],'cat':[3,4],'sign-oxford':[4,5],'sign-intro':[4,5],'read':[4,5],'without':[4],
+ 'old-intro':[3],'old-out':[3],'cmp':[2,3],'make-intro':[6],'steps':[2,6],'make-who':[6],'who':[2,6],'make-log':[6],'after-intro':[6],'fut':[3,6],
+ 'end-change':[1],'end-thesis':[1,2,3,4,5,6],'src-ai':[6]};
+const TBY={'cmp':['C'],'steps':['D','G'],'who':['J','M'],'fut':['K'],'end-thesis':['H'],'gen':[],'keep':['C'],'cat':['B'],'signals':['A','B']};
+const look=(m,k)=>m[k]||m[k.replace(/-[^-]*$/,'')]||m[k.split('-')[0]]||[];
+/* the tag row a TA sees on each piece of writing */
+const tagrow=(qs,ts,rs,thr)=>`<div class="tags">${qs.length?qs.map(q=>qChip(q)).join(''):'<span class="qc q0">Whole project</span>'}${ts.map(l=>tChip(l)).join('')}${rs.map(r=>rChip(r)).join('')}${(thr||[]).map(x=>`<span class="mt">Thread: ${x}</span>`).join('')}</div>`;
+const fkeys=(qs,ts,rs)=>[...qs.map(q=>'q'+q),...ts.map(l=>'t'+l),...rs.map(r=>'r'+r)].join(' ');
+/* the key, in the sticky bar */
+$('#keyq').innerHTML=Object.keys(QS).map(q=>qChip(q,true)).join('');
+$('#keyt').innerHTML=Object.keys(TAC).map(l=>tChip(l,true)).join('');
+$('#keyr').innerHTML=Object.keys(RUB).map(r=>rChip(r,true)).join('');
 
 /* A slot: t title, w what to write, inc what to include, ev evidence to gather,
    r rubric items, q course question, tac tactics, thr course threads, ex a short example of the kind of sentence */
-const tpl=(o,light,key)=>`<div class="tpl${light?' light':''}" data-r="${(o.r||[]).join(' ')}">
+const tpl=(o,light,key)=>{const qs=o.qs||look(QBY,key),ts=[...new Set([...(o.tac||[]).map(n=>TL[n]),...look(TBY,key)])].filter(Boolean).sort(),rs=o.r||[];
+return `<div class="tpl${light?' light':''}" data-f="${fkeys(qs,ts,rs)}">
+ ${tagrow(qs,ts,rs,o.thr)}
  <p class="tl">${o.t}</p>
  ${o.w?`<p class="w">${o.w}</p>`:''}
  ${o.inc?`<p class="h">Include</p><ul>${o.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  ${o.ev?`<p class="h">Evidence to gather</p><ul>${o.ev.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  ${o.ex?`<p class="h">Watch out</p><p class="w">${o.ex}</p>`:''}
  ${ed(key,o.ph||'Write here. Tag claims like [Observed] or [Sourced].')}
- <div class="meta">${(o.r||[]).map(k=>`<span class="rb r${k}" title="${RUB[k]}">R${k} · ${RUB[k]}</span>`).join('')}
- ${o.q?`<span class="mt">Question: ${o.q}</span>`:''}${(o.tac||[]).map(x=>`<span class="mt">Tactic: ${x}</span>`).join('')}${(o.thr||[]).map(x=>`<span class="mt">Thread: ${x}</span>`).join('')}</div>
-</div>`;
+</div>`};
 
 const T={
  'open-q':{t:'Opening question',w:'One question that the whole site answers. Ask about the ring, not about rings in general.',
@@ -516,30 +586,30 @@ const RINGS=[
  {id:'af',x:657,y:890,w:91.8,h:148.4,src:'data:image/webp;base64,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',alt:'Side view of the shank engraved AF.'}
 ];
 const Q=[
- {id:'experience',n:'V',lens:'Experience',ring:'front',dot:[752,192],side:'right',
+ {id:'experience',qn:5,n:'V',lens:'Experience',ring:'front',dot:[752,192],side:'right',
   q:'How is it sensed, thought, felt, evaluated? What scenes and dramas does it stage?',
   s:{t:'Write about the crest and how the ring is felt',w:'Describe what the face shows, then how the ring feels and what scenes it stages.',
    inc:['The crest: hound, scroll, motto <i>nec temere, nec timide</i>','Weight, temperature, fit, how it feels in private versus in public','Scenes where it is noticed: handshakes, recognition'],
    ev:['Your own notes after a week of wearing it','Weight in grams'],r:[1,3],tac:['Sense, think, feel, evaluate']}},
- {id:'connection',n:'II',lens:'Connection',ring:'right',dot:[639,358],side:'left',
+ {id:'connection',qn:2,n:'II',lens:'Connection',ring:'right',dot:[639,358],side:'left',
   q:'What is connected? What had to be standardised and made legible for this thing to exist and work?',
   s:{t:'Write about the standards behind the ring',w:'Name what had to be standardised for the ring to exist: the crest, ring sizes, metal standards, the order form.',
    inc:['Who controls the crest and how it is reproduced','Hallmark or maker\'s mark inside the band, if any'],
    ev:['Photo of the inside of the band','Appleby\'s rules on using its crest'],r:[2,3],tac:['Follow the connections','Open the black box']}},
- {id:'time',n:'III',lens:'Time',ring:'left',dot:[658,545],side:'right',
+ {id:'time',qn:3,n:'III',lens:'Time',ring:'left',dot:[658,545],side:'right',
   q:'What is old in the new and new in the old? What did it add rather than replace?',
   s:{t:'Write about old and new on one object',w:'Point to what is old (Roman numerals, signet form) and what is new (3D modelling, mass customisation) on this ring.',
    inc:['Why the year is in Roman numerals','Link forward to II (genealogy) and IV (shock of the old)'],r:[1,2],tac:['Shock of the old','Itinerary']}},
- {id:'making',n:'VI',lens:'Making-with, and what remains',ring:'mmx',dot:[703,770],side:'left',
+ {id:'making',qn:6,n:'VI',lens:'Making-with, and what remains',ring:'mmx',dot:[703,770],side:'left',
   q:'With whom and with what is this thing made? What does it become after use?',
   s:{t:'Write about the band and its material',w:'The band is the most material part. Say what it is made of, who made it, and what maintenance it will need.',
    inc:['Metal and its standard','Where the metal came from, or that it cannot be traced','Link to V and VI'],
    ev:['Maker\'s specification sheet','Answer from the maker on metal origin or recycling'],r:[2,3,5],tac:['Making-with','Follow energy and elements','What remains?'],thr:['Energy and materials']}},
- {id:'standpoint',n:'IV',lens:'Standpoint',ring:'af',dot:[704,955],side:'right',
+ {id:'standpoint',qn:4,n:'IV',lens:'Standpoint',ring:'af',dot:[704,955],side:'right',
   q:'Whose point of view? What does the thing request, allow or refuse, and of whom?',
   s:{t:'Write about the template and who it fits',w:'The render carries someone else\'s initials (AF, MMXXII). Ask what that template shows about whose design this is, and who the ring includes or excludes.',
    inc:['Who can afford, recognise, or feel excluded by it','Whose design it is: yours, the school\'s, the company\'s'],r:[2,5],tac:['Empathy','Beware the hand of the designer','Beware function'],thr:['Gender, class, and ethnicity']}},
- {id:'ontology',n:'I',lens:'The ontological question',ring:'af',dot:[704,905],side:'left',
+ {id:'ontology',qn:1,n:'I',lens:'The ontological question',ring:'af',dot:[704,905],side:'left',
   q:'What is this thing, and is it even an object? Where does it end, and what completes it?',
   s:{t:'Write about what the ring is',w:'Is the ring the metal band, or does it include the finger, the render, the school, the ceremony, the viewer?',
    inc:['The ring first existed as a render approved on screen','What it is to different people: wearer, alum, scrap buyer'],r:[1],tac:['Open the black box','Total social fact']}}
@@ -551,12 +621,12 @@ frame.insertAdjacentHTML('beforeend',RINGS.map(r=>`<div class="ring" id="r-${r.i
 Q.forEach(d=>{
  const r=RINGS.find(x=>x.id===d.ring);
  const b=document.createElement('button');b.className='dot';b.dataset.id=d.id;b.dataset.side=d.side;b.setAttribute('aria-expanded','false');
- b.setAttribute('aria-label',`${d.n}. ${d.lens}`);b.innerHTML=`<span class="tag">${d.n} · ${d.lens}</span>`;
+ b.setAttribute('aria-label',`${d.n}. ${d.lens}`);b.style.setProperty('--qc',`var(--q${d.qn})`);b.innerHTML=`<span class="tag">${d.n} · ${d.lens}</span>`;
  b.style.left=((d.dot[0]-r.x)/r.w*100)+'%';b.style.top=((d.dot[1]-r.y)/r.h*100)+'%';
  document.getElementById('r-'+r.id).appendChild(b);
 });
-const panelHTML=d=>`<div class="k"><span class="lens">${d.n} · ${d.lens}</span><button class="x" data-close aria-label="Close">×</button></div>
- <h3>${d.q}</h3>${tpl(Object.assign({q:d.lens},d.s),true,'q-'+d.id)}`;
+const panelHTML=d=>`<div class="k"><span class="qc q${d.qn}">${d.n} · ${d.lens}</span><button class="x" data-close aria-label="Close">×</button></div>
+ <h3>${d.q}</h3>${tpl(Object.assign({qs:[d.qn]},d.s),true,'q-'+d.id)}`;
 function layout(anim){
  const W=frame.clientWidth,one=narrow();
  const sc=one?Math.min(1,W*.4/179):1;
@@ -613,7 +683,7 @@ $('#keep').innerHTML=[
  ['Retained','What the ring keeps from older signets (e.g. an engraved face, a crest for a group).',[1]],
  ['Adapted','What it changes (e.g. institutional emblem instead of family; initials and year personalise a template).',[1]],
  ['Dropped','What it no longer does. Check: does the lettering read the right way round, so it would print backwards in wax?',[1,3]]
-].map((k,i)=>`<div data-r="${k[2].join(' ')}"><b>${k[0]}</b>${ed('keep-'+i,k[1])}<div class="meta">${k[2].map(r=>`<span class="rb r${r}">R${r}</span>`).join('')}</div></div>`).join('');
+].map((k,i)=>`<div data-f="${fkeys([3],['C'],k[2])}">${tagrow([3],['C'],k[2])}<b>${k[0]}</b>${ed('keep-'+i,k[1])}</div>`).join('');
 
 const CATS=[
  {k:'heir',t:'Inherited heirloom',s:'Documented family line',
@@ -647,7 +717,7 @@ function showReader(){
  scene.classList.toggle('noring',noring);
  scene.innerHTML=`<div>${tpl({t:'How they might read it',w:r.r,inc:['Tag as [Hypothetical], or [Observed] if from a real conversation','What they need to know: '+r.need],r:[3,6],tac:['Empathy']},false,'read-'+r.k)}
   ${noring?tpl({t:'Without the ring',w:r.without,r:[1,6],tac:['Counterfactual absence']},false,'without-'+r.k):`<p class="note">Take the ring away to see the counterfactual slot.</p>`}</div>
-  <div><p class="lab">Signals in the scene</p><ul class="signals ui">${r.sig.map((s,i)=>`<li class="${i===0?'sigring':''}">${ed('sig-'+r.k+'-'+i,s,true)}</li>`).join('')}</ul>
+  <div data-f="${fkeys([4],['A','B'],[1])}">${tagrow([4],['A','B'],[1])}<p class="lab">Signals in the scene</p><ul class="signals ui">${r.sig.map((s,i)=>`<li class="${i===0?'sigring':''}">${ed('sig-'+r.k+'-'+i,s,true)}</li>`).join('')}</ul>
   <button class="tgl ui" id="tgl" aria-pressed="${noring}" style="margin-top:8px;width:100%">${noring?'Put the ring back':'Take the ring away'}</button></div>`;
  applyFocus();
 }
@@ -666,7 +736,9 @@ const CMP=[
 const H=['','Signet and wax seal','Digital signature or credential','Where my ring sits'];
 const ck=(r,c)=>'cmp-'+r+'-'+c;
 $('#cmp').innerHTML=`<thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${CMP.map((r,ri)=>`<tr><th>${r[0]}</th>${r[2]===''?`<td data-l="${H[1]}" colspan="2">${ed(ck(ri,1),r[1])}</td>`:`<td data-l="${H[1]}">${ed(ck(ri,1),r[1])}</td><td data-l="${H[2]}">${ed(ck(ri,2),r[2])}</td>`}<td data-l="${H[3]}">${ed(ck(ri,3),r[3])}</td></tr>`).join('')}</tbody>
-<caption class="note">Each cell needs a source or a tag. Rubric: <span class="rb r1">R1</span><span class="rb r2">R2</span><span class="rb r3">R3</span></caption>`;
+`;
+$('#cmptags').innerHTML=tagrow([2,3],['C'],[1,2,3]);
+$('#steptags').innerHTML=tagrow([2,6],['D','G'],[1,3]);$('#whotags').innerHTML=tagrow([2,6],['J','M'],[2,5]);$('#futtags').innerHTML=tagrow([3,6],['K'],[1,6]);
 
 /* ---------- V. itinerary and ledger slots ---------- */
 const STEPS=[
@@ -709,12 +781,25 @@ showFut('worn');
 function applyFocus(){
  document.body.classList.toggle('focus',!!focusK);
  document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));
- if(!focusK)return;
- document.querySelectorAll('[data-r]').forEach(x=>{if(x.dataset.r.split(' ').includes(focusK))x.classList.add('hit')});
- document.querySelectorAll(`.rb.r${focusK}`).forEach(x=>x.classList.add('hit'));
+ document.querySelectorAll('#key [data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===focusK));
+ const c=$('#keyclear');c.hidden=!focusK;
+ if(!focusK){$('#keymsg').textContent='';return}
+ let n=0;document.querySelectorAll('main [data-f],body>section [data-f],body>footer [data-f],.frame [data-f]').forEach(x=>{if(x.dataset.f.split(' ').includes(focusK)){x.classList.add('hit');n++}});
+ /* ring dots for a question */
+ document.querySelectorAll('.dot').forEach(d=>{if('q'+Q.find(x=>x.id===d.dataset.id).qn===focusK)d.classList.add('hit')});
+ $('#keymsg').textContent=`${n} piece${n===1?'':'s'} of writing highlighted`;
 }
-$('#legend').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;focusK=focusK===b.dataset.k?null:b.dataset.k;
- document.querySelectorAll('#legend button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===focusK));applyFocus()});
+$('#key').addEventListener('click',e=>{
+ const m=e.target.closest('[data-more]');if(m){const p=document.getElementById(m.dataset.more),o=p.hidden;document.querySelectorAll('.keypop').forEach(x=>x.hidden=true);document.querySelectorAll('[data-more]').forEach(x=>x.setAttribute('aria-expanded','false'));p.hidden=!o;m.setAttribute('aria-expanded',o);return}
+ if(e.target.closest('#keyclear')){focusK=null;applyFocus();return}
+ const b=e.target.closest('[data-f]');if(!b)return;focusK=focusK===b.dataset.f?null:b.dataset.f;applyFocus()});
+document.addEventListener('click',e=>{if(!e.target.closest('#key')){document.querySelectorAll('.keypop').forEach(x=>x.hidden=true);document.querySelectorAll('[data-more]').forEach(x=>x.setAttribute('aria-expanded','false'))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.keypop').forEach(x=>x.hidden=true)});
+/* colour dots in the section bar: which questions each section answers */
+document.querySelectorAll('.bar nav a').forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(!s)return;
+ const qs=new Set();s.querySelectorAll('[data-f]').forEach(x=>x.dataset.f.split(' ').forEach(f=>{if(/^q\d$/.test(f))qs.add(f)}));
+ if(a.getAttribute('href')==='#object')Object.keys(QS).forEach(q=>qs.add('q'+q));
+ if(qs.size)a.insertAdjacentHTML('beforeend',`<span class="qd" aria-hidden="true">${[...qs].sort().map(q=>`<i class="${q}"></i>`).join('')}</span>`)});
 
 /* ---------- section bar ---------- */
 const links=[...document.querySelectorAll('.bar a')];

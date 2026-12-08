@@ -255,6 +255,29 @@ body.focus .dot:not(.hit){opacity:.3}
 body.focus .dot.hit::before{box-shadow:0 0 0 5px #ffffff55}
 @media(max-width:699px){.keypop{top:100px}}
 @media(max-width:699px){.key .kb{order:-1}.key .kl{order:0}.key .kq{order:1}.key .kmsg{order:2}}
+
+/* image boxes in the genealogy */
+.ibrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 14px}
+.ib{margin:0;font:14px/1.45 Inter,sans-serif}
+.ibx{aspect-ratio:4/3;border:1.5px dashed #555;border-radius:12px;overflow:hidden;background:#151515;display:grid}
+.ib.has .ibx{border-style:solid;border-color:#333;background:#0e0e0e}
+.ib.over .ibx{border-color:#fff;background:#222}
+.ib.busy .ibx{opacity:.5}
+.ibx img{width:100%;height:100%;object-fit:contain;display:block}
+.ibadd{border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-content:center;gap:4px;text-align:center;font:600 14px Inter,sans-serif;padding:12px}
+.ibadd small{font-weight:400;color:var(--mute);font-size:12.5px}
+.ibadd:hover{background:#1c1c1c}
+.ibtools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.ibtools button{min-height:30px;padding:0 12px;border-radius:999px;border:1px solid #4a4a4a;background:none;color:var(--ink);font:500 12.5px Inter,sans-serif;cursor:pointer}
+.ibwarn{font-size:12px;color:#e08a7a}
+.ib figcaption .ed{font:14px/1.45 Inter,sans-serif;min-height:0;padding:6px 9px;margin:6px 0 0}
+.ib figcaption .ed[data-key$="-src"]{font-size:12.5px;color:#bdbdb8}
+.clean .ib:not(.has){display:none}
+.clean .ibtools{display:none}
+.clean .ib figcaption .out p{font:14px/1.45 Inter,sans-serif;margin:6px 0 0}
+.clean .ib figcaption .out[data-for$="-src"] p{font-size:12.5px;color:var(--mute);margin-top:2px}
+.clean .ibrow:not(:has(.ib.has)){display:none}
+@media(max-width:560px){.ibrow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -436,6 +459,7 @@ function refill(){
  document.querySelectorAll('.ed').forEach(el=>{if(el!==document.activeElement)el.textContent=S[el.dataset.key]||''});
  document.querySelectorAll('.out').forEach(o=>o.innerHTML=rich(S[o.dataset.for]||'',o.classList.contains('inl')));
  document.querySelectorAll('.st').forEach(paintSt);
+ document.querySelectorAll('[data-img]').forEach(f=>{if(f.dataset.id!==(S[f.dataset.img]||''))f.outerHTML=imgBox(f.dataset.img)});
 }
 /* saving: one document per slot, in your private space */
 let db=null,uid=null;const timers={},busy={},again={};
@@ -605,7 +629,38 @@ const TIME=[
  ['[Optional]','Practice 4: the class ring','Where the class ring tradition comes from. Be sceptical of origin stories repeated by ring companies.',['An independent source, not a ring company website'],[3]],
  ['2023','My ring','Which of the practices above your ring retains, and which choices were yours.',['Your order and design records'],[1,5]]
 ];
-$('#time').innerHTML=TIME.map((t,i)=>`<li><p class="when">${ed('gen-when-'+i,t[0],true)}</p><h3>${ed('gen-title-'+i,t[1],true)}</h3>${tpl({t:'This practice',w:t[2],ev:t[3],r:t[4]},false,'gen-'+i)}</li>`).join('');
+/* ---------- image boxes: uploads are stored with the artifact; the id is saved like any slot ---------- */
+const LOCALIMG={};
+let assetsNS;const getAssets=async()=>{if(assetsNS!==undefined)return assetsNS;try{assetsNS=await claude.use('assets')}catch(e){assetsNS=null}return assetsNS};
+const okId=v=>/^[\w.-]+$/.test(v||'');
+function imgBox(k){
+ const id=S[k]||'',src=okId(id)?'/_blob/'+id:(LOCALIMG[k]||''),cap=S[k+'-cap']||'';
+ return `<figure class="ib${src?' has':''}" data-img="${k}" data-id="${esc(id)}">
+  <div class="ibx">${src?`<img src="${esc(src)}" alt="${esc(cap||'Image for this practice')}">`:`<button class="ibadd" type="button" data-act="add"><span>+ Add image</span><small>Drop a file here, or click to choose</small></button>`}</div>
+  ${src?`<div class="ibtools ui"><button type="button" data-act="add">Replace</button><button type="button" data-act="remove">Remove</button>${!id?'<span class="ibwarn">Not saved: open the page on claude.ai to upload</span>':''}</div>`:''}
+  <figcaption>${ed(k+'-cap','Caption: what the object is, and why it is here')}${ed(k+'-src','Source: collection, catalogue number, date, or "my photo"')}</figcaption>
+ </figure>`;
+}
+const picker=document.createElement('input');picker.type='file';picker.accept='image/*';picker.hidden=true;document.body.appendChild(picker);
+let pickFor=null;
+async function takeFile(k,file){
+ if(!file||!/^image\//.test(file.type)){stat('That file is not an image');return}
+ const fig=document.querySelector(`[data-img="${k}"]`);if(fig)fig.classList.add('busy');
+ const a=await getAssets();
+ if(a){
+  try{const r=await a.upload(file);S[k]=r.id;try{localStorage.setItem(LS+k,r.id)}catch(e){}queueSave(k);stat('Image saved')}
+  catch(e){stat('Upload failed. Try again, or try a smaller image.')}
+ }else{LOCALIMG[k]=URL.createObjectURL(file);stat('Image shown here only: open the page on claude.ai to save it')}
+ const f2=document.querySelector(`[data-img="${k}"]`);if(f2)f2.outerHTML=imgBox(k);
+}
+picker.addEventListener('change',()=>{const f=picker.files[0];picker.value='';if(pickFor&&f)takeFile(pickFor,f)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-img] [data-act]');if(!b)return;const fig=b.closest('[data-img]'),k=fig.dataset.img;
+ if(b.dataset.act==='add'){pickFor=k;picker.click()}
+ else if(b.dataset.act==='remove'){delete LOCALIMG[k];S[k]='';try{localStorage.removeItem(LS+k)}catch(x){}queueSave(k);fig.outerHTML=imgBox(k)}});
+document.addEventListener('dragover',e=>{const f=e.target.closest&&e.target.closest('[data-img]');if(f){e.preventDefault();f.classList.add('over')}});
+document.addEventListener('dragleave',e=>{const f=e.target.closest&&e.target.closest('[data-img]');if(f&&!f.contains(e.relatedTarget))f.classList.remove('over')});
+document.addEventListener('drop',e=>{const f=e.target.closest&&e.target.closest('[data-img]');if(!f)return;e.preventDefault();f.classList.remove('over');takeFile(f.dataset.img,e.dataTransfer.files[0])});
+$('#time').innerHTML=TIME.map((t,i)=>`<li><p class="when">${ed('gen-when-'+i,t[0],true)}</p><h3>${ed('gen-title-'+i,t[1],true)}</h3><div class="ibrow">${imgBox('gimg-'+i+'-0')}${imgBox('gimg-'+i+'-1')}</div>${tpl({t:'This practice',w:t[2],ev:t[3],r:t[4]},false,'gen-'+i)}</li>`).join('');
 $('#keep').innerHTML=[
  ['Retained','What the ring keeps from older signets (e.g. an engraved face, a crest for a group).',[1]],
  ['Adapted','What it changes (e.g. institutional emblem instead of family; initials and year personalise a template).',[1]],

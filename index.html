@@ -278,15 +278,26 @@ body.focus .dot.hit::before{box-shadow:0 0 0 5px #ffffff55}
 .clean .ib figcaption .out[data-for$="-src"] p{font-size:12.5px;color:var(--mute);margin-top:2px}
 .clean .ibrow:not(:has(.ib.has)){display:none}
 @media(max-width:560px){.ibrow{grid-template-columns:1fr}}
+
+/* case study structure: five parts, ten questions */
+.ctitle{font:600 15px Inter,sans-serif;color:var(--ink);margin:-4px 0 12px;letter-spacing:.01em}
+.sec>.col>.kick{font:700 15px Inter,sans-serif;color:var(--ink);letter-spacing:.06em}
+.claim{font-size:20px;color:#cfcfcb;margin:-4px 0 28px}
+.qblock{margin:36px 0 52px;padding-top:24px;border-top:1px solid var(--line)}
+.qnum{display:inline-block;font:700 13px Inter,sans-serif;color:#111;background:#e9e9e6;border-radius:6px;padding:4px 8px;margin:0 0 10px}
+.qq{font-size:24px;line-height:1.3;margin:0 0 20px;text-wrap:pretty}
+.qblock h4{font:600 15px Inter,sans-serif;color:var(--ink);margin:26px 0 8px}
+.qblock .claim{font-size:18px;margin:0 0 14px}
+.orph{margin:0 0 14px}.orph .kh{font-size:12.5px;color:var(--mute);margin:0 0 2px}
+.clean .claim .out:empty,.clean #orphans{display:none}
 </style>
 </head>
 <body>
-
 <header class="bar"><nav class="ui" aria-label="Sections">
- <a href="#top">The signet</a><a href="#object">I. The object</a><a href="#genealogy">II. Genealogy</a><a href="#sign">III. A public sign</a><a href="#old">IV. Old and new</a><a href="#making">V. Making-with</a><a href="#afterlife">VI. Afterlife</a><a href="#contain">What it contains</a><a href="#sources">Sources</a>
+ <a href="#top">The ring</a><a href="#object">01 Object</a><a href="#genealogy">02 Genealogy</a><a href="#social">03 Social structure</a><a href="#material">04 Material</a><a href="#personal">05 Personal</a><a href="#contain">So what</a><a href="#sources">Sources</a>
 </nav>
  <div class="key ui" id="key" role="group" aria-label="Key">
-  <span class="kl">Questions</span><span class="kq" id="keyq"></span>
+  <span class="kl">Course questions</span><span class="kq" id="keyq"></span>
   <button class="kb" type="button" data-more="popt" aria-expanded="false">Tactics A to M</button>
   <button class="kb" type="button" data-more="popr" aria-expanded="false">Rubric</button>
   <button class="kb clr" type="button" id="keyclear" hidden>Clear highlight</button>
@@ -299,7 +310,8 @@ body.focus .dot.hit::before{box-shadow:0 0 0 5px #ffffff55}
 
 <section class="hero" id="top">
  <div>
-  <p class="kick">CLASSICS 151 · The eleventh thing · Template</p>
+  <p class="kick">CLASSICS 151 · Interactive case study</p>
+  <p class="ctitle">The Graduation Signet Ring</p>
   <h1 class="hd" data-ed="h-1" data-ph="[Your opening question]"></h1>
   <div class="tpl" data-t="open-q"></div>
   <div class="tpl" data-t="open-lede"></div>
@@ -313,7 +325,7 @@ body.focus .dot.hit::before{box-shadow:0 0 0 5px #ffffff55}
   <div class="guide">
    <div>
     <p class="kick">How to read this page</p>
-    <p>Every piece of writing carries a row of tags. The coloured pill is the course question it answers. The lettered chip is the design awareness tactic it uses. The grey R chip is the part of the rubric it addresses. The same key sits in the bar at the top of the page throughout: press any item there to highlight every piece of writing that uses it.</p>
+    <p>The case study asks ten questions, Q1 to Q10, in five parts. Every piece of writing carries a row of tags. The coloured pill is the course question it answers. The lettered chip is the design awareness tactic it uses. The grey R chip is the part of the rubric it addresses. The same key sits in the bar at the top of the page throughout: press any item there to highlight every piece of writing that uses it.</p>
     <p class="note">To edit: click any white box, grey text or underlined heading and type. Writing saves as you go. Press Preview to hide the prompts; the tags stay so a reader can still see what each part answers.</p>
    </div>
    <div>
@@ -331,35 +343,87 @@ body.focus .dot.hit::before{box-shadow:0 0 0 5px #ffffff55}
  </div>
 </section>
 
-<section class="sec" id="object" style="padding-bottom:0">
+<section class="sec" id="object">
  <div class="col">
-  <p class="kick">I. What is the object?</p>
-  <h2 class="hd" data-ed="h-2" data-ph="[Section headline: a claim about where the ring ends]"></h2>
-  <div class="tpl" data-t="obj-intro"></div>
+  <p class="kick">01</p>
+  <h2>The Object: Unpacking My Ring</h2>
+  <p class="claim" data-ed="h-2" data-ph="Your one-line claim for this part (optional)"></p>
+  <div class="qblock" id="q1">
+   <p class="qnum ui">Q1</p>
+   <h3 class="qq">What is my graduation signet ring, what work does it perform, and what would I have to do differently if it did not exist?</h3>
+   <div class="tpl" data-t="obj-intro"></div>
+   <div class="tpl" data-t="q-ontology"></div>
+   <div class="tpl" data-t="q1-work"></div>
+   <div class="tpl" data-t="q1-absence"></div>
+
+  </div>
+  <p class="note">The five views of the ring, as laid out in my Figma frame.</p>
+ </div>
+ <div class="boardwrap" id="wrap"><div class="frame" id="frame"><svg class="wires" id="wires" aria-hidden="true"></svg></div></div>
+ <div class="col">
+  <div class="qblock" id="q2">
+   <p class="qnum ui">Q2</p>
+   <h3 class="qq">What do the ring's physical features, inscriptions, and symbols communicate about my identity, achievement, and institutional belonging?</h3>
+   <div class="tpl" data-t="q2-features"></div>
+   <div class="tpl" data-t="q-experience"></div>
+   <div class="tpl" data-t="q-time"></div>
+
+  </div>
  </div>
 </section>
-<div class="boardwrap" id="wrap"><div class="frame" id="frame"><svg class="wires" id="wires" aria-hidden="true"></svg></div></div>
 
 <section class="sec" id="genealogy">
  <div class="col">
-  <p class="kick">II. A focused genealogy</p>
-  <h2 class="hd" data-ed="h-3" data-ph="[Section headline: which practices your ring borrows from]"></h2>
-  <div class="tpl" data-t="gen-intro"></div>
-  <ol class="time" id="time"></ol>
-  <div class="keep" id="keep"></div>
-  <h3>Which kind of signet is this?</h3>
-  <p class="note">Ariella's four categories. Keep them separate; choose each to see what to write for it.</p>
-  <div class="cats ui" id="cats"></div>
-  <div class="catout" id="catout" aria-live="polite"></div>
+  <p class="kick">02</p>
+  <h2>The Genealogy: Where Does My Ring Come From?</h2>
+  <p class="claim" data-ed="h-3" data-ph="Your one-line claim for this part (optional)"></p>
+  <div class="qblock" id="q3">
+   <p class="qnum ui">Q3</p>
+   <h3 class="qq">How did the signet ring develop from an object associated with authentication, authority, and familial lineage into one associated with institutional affiliation and educational achievement?</h3>
+   <div class="tpl" data-t="gen-intro"></div>
+   <ol class="time" id="time"></ol>
+   <div class="tpl" data-t="q3-shift"></div>
+
+  </div>
+  <div class="qblock" id="q4">
+   <p class="qnum ui">Q4</p>
+   <h3 class="qq">How do older signet-ring conventions persist in contemporary graduation rings alongside newer ways of communicating identity, verifying achievement, and establishing belonging?</h3>
+   <p class="claim" data-ed="h-5" data-ph="Your one-line claim for Q4 (optional)"></p>
+   <h4>What persists, what changes</h4>
+   <div class="keep" id="keep"></div>
+   <div class="tpl" data-t="old-intro"></div>
+  </div>
+  <div class="wide" style="margin:0 auto 24px"><div id="cmptags" data-f="q2 q3 tC r1 r2 r3"></div><table class="cmp" id="cmp"></table></div>
+  <div class="col" style="padding:0">
+   <div class="tpl" data-t="old-out"></div>
+
+  </div>
  </div>
 </section>
 
-<section class="sec" id="sign">
+<section class="sec" id="social">
  <div class="col">
-  <p class="kick">III. The ring as a public sign</p>
-  <h2 class="hd" data-ed="h-4" data-ph="[Section headline: the ring projects a claim that others read]"></h2>
-  <div class="tpl" data-t="sign-oxford"></div>
-  <div class="tpl" data-t="sign-intro"></div>
+  <p class="kick">03</p>
+  <h2>The Social Structure: Whose Identity Does the Ring Represent?</h2>
+  <p class="claim" data-ed="h-4" data-ph="Your one-line claim for this part (optional)"></p>
+  <div class="qblock" id="q5">
+   <p class="qnum ui">Q5</p>
+   <h3 class="qq">How have signet rings represented wealth, class, and familial status, and how have these meanings changed across inherited, commercially acquired, and institutional rings?</h3>
+   <div class="tpl" data-t="q5-main"></div>
+   <h4>Four kinds of signet</h4>
+   <p class="note">Ariella's categories, plus yours. Keep them separate; choose each to write about it.</p>
+   <div class="cats ui" id="cats"></div>
+   <div class="catout" id="catout" aria-live="polite"></div>
+
+  </div>
+  <div class="qblock" id="q6">
+   <p class="qnum ui">Q6</p>
+   <h3 class="qq">Who has historically been represented, included, or excluded by the social structures and traditions associated with signet rings?</h3>
+   <div class="tpl" data-t="q6-main"></div>
+   <div class="tpl" data-t="sign-oxford"></div>
+   <div class="tpl" data-t="sign-intro"></div>
+
+  </div>
  </div>
  <div class="wide">
   <div class="readers" id="readers"></div>
@@ -367,44 +431,60 @@ body.focus .dot.hit::before{box-shadow:0 0 0 5px #ffffff55}
  </div>
 </section>
 
-<section class="sec" id="old">
+<section class="sec" id="material">
  <div class="col">
-  <p class="kick">IV. Old technology, new systems</p>
-  <h2 class="hd" data-ed="h-5" data-ph="[Section headline: what the old technology still does, or no longer does]"></h2>
-  <div class="tpl" data-t="old-intro"></div>
- </div>
- <div class="wide">
-  <div id="cmptags" data-f="q2 q3 tC r1 r2 r3"></div><table class="cmp" id="cmp"></table>
- </div>
- <div class="col" style="margin-top:24px">
-  <div class="tpl" data-t="old-out"></div>
+  <p class="kick">04</p>
+  <h2>The Material: What Makes My Ring Possible?</h2>
+  <p class="claim" data-ed="h-6" data-ph="Your one-line claim for this part (optional)"></p>
+  <div class="qblock" id="q7">
+   <p class="qnum ui">Q7</p>
+   <h3 class="qq">Whose labour, resources, and environments are involved in producing my graduation ring, and whose contributions remain invisible?</h3>
+   <div class="tpl" data-t="make-intro"></div>
+   <div data-f="q2 q6 tD tG r1 r3" id="stepswrap"><div id="steptags"></div><ol class="steps ui" id="steps"></ol></div>
+   <p class="rnote note">For each step: what happened, your evidence, and a status.</p>
+   <h4>Who and what made it</h4>
+   <div class="tpl" data-t="make-who"></div>
+   <div data-f="q2 q6 tJ tM r2 r5"><div id="whotags"></div><div class="who" id="who"></div></div>
+   <div class="tpl" data-t="q-standpoint"></div>
+   <div class="tpl" data-t="q-connection"></div>
+   <h4>Design log</h4>
+   <div class="tpl" data-t="make-log"></div>
+
+  </div>
+  <div class="qblock" id="q8">
+   <p class="qnum ui">Q8</p>
+   <h3 class="qq">How do the materials, organisms, and environments involved in the ring's production shape its physical existence and meaning?</h3>
+   <div class="tpl" data-t="q8-main"></div>
+   <div class="tpl" data-t="q-making"></div>
+
+  </div>
  </div>
 </section>
 
-<section class="sec" id="making">
+<section class="sec" id="personal">
  <div class="col">
-  <p class="kick">V. How the ring is made, and with whom</p>
-  <h2 class="hd" data-ed="h-6" data-ph="[Section headline: what the finished ring hides]"></h2>
-  <div class="tpl" data-t="make-intro"></div>
-  <div data-f="q2 q6 tD tG r1 r3" id="stepswrap"><div id="steptags"></div><ol class="steps ui" id="steps"></ol></div>
-  <p class="rnote note">For each step: what happened, your evidence, and a Known or Unknown tag.</p>
-  <h3>Who and what made it</h3>
-  <div class="tpl" data-t="make-who"></div>
-  <div data-f="q2 q6 tJ tM r2 r5"><div id="whotags"></div><div class="who" id="who"></div></div>
-  <p class="rnote note">One line per collaborator: what they contributed, and what you could not find out.</p>
-  <h3>Design log</h3>
-  <div class="tpl" data-t="make-log"></div>
- </div>
-</section>
+  <p class="kick">05</p>
+  <h2>The Personal: What Happens When the Ring Becomes Mine?</h2>
+  <p class="claim" data-ed="h-7" data-ph="Your one-line claim for this part (optional)"></p>
+  <div class="qblock" id="q9">
+   <p class="qnum ui">Q9</p>
+   <h3 class="qq">How has my relationship with the ring developed through wearing it, losing it, and replacing it?</h3>
+   <div class="tpl" data-t="q9-wear"></div>
+   <div class="tpl" data-t="q9-lost"></div>
+   <div class="tpl" data-t="q9-replace"></div>
+   <div class="ibrow" id="pimgs"></div>
 
-<section class="sec" id="afterlife">
- <div class="col">
-  <p class="kick">VI. The afterlife</p>
-  <h2 class="hd" data-ed="h-7" data-ph="[Section headline: what outlasts the moment the ring marks]"></h2>
-  <div class="tpl" data-t="after-intro"></div>
-  <div class="fut ui" id="fut"></div>
-  <div data-f="q3 q6 tK r1 r6"><div id="futtags"></div><div class="futout" id="futout" aria-live="polite"></div></div>
-  <p class="rnote note">Write the three answers for each future, tagged Hypothetical.</p>
+  </div>
+  <div class="qblock" id="q10">
+   <p class="qnum ui">Q10</p>
+   <h3 class="qq">What happens to an object's meaning when it is separated from its original owner, inherited, replaced, or given new personal significance?</h3>
+   <div class="tpl" data-t="q10-main"></div>
+   <div class="tpl" data-t="after-intro"></div>
+   <div class="fut ui" id="fut"></div>
+   <div data-f="q3 q6 tK r1 r6"><div id="futtags"></div><div class="futout" id="futout" aria-live="polite"></div></div>
+   <p class="rnote note">Write the three answers for each future, tagged [Hypothetical].</p>
+
+  </div>
  </div>
 </section>
 
@@ -415,6 +495,15 @@ body.focus .dot.hit::before{box-shadow:0 0 0 5px #ffffff55}
   <div class="tpl" data-t="end-change"></div>
   <div class="tpl" data-t="end-thesis"></div>
   <div class="tpl" data-t="end-sowhat"></div>
+ </div>
+</section>
+
+<section class="sec" id="orphans" hidden>
+ <div class="col">
+  <p class="kick">Writing to place</p>
+  <h2>Earlier writing without a box</h2>
+  <p class="note">These are things you typed in an earlier layout of this page that no longer have a box. Nothing has been deleted. Copy each into the right question, then clear it here.</p>
+  <div id="orphanlist"></div>
  </div>
 </section>
 
@@ -488,7 +577,7 @@ async function save(k){
   Object.assign(S,remote);
   try{Object.entries(remote).forEach(([k,v])=>v?localStorage.setItem(LS+k,v):localStorage.removeItem(LS+k))}catch(e){}
   local.filter(k=>!(k in remote)&&S[k]).forEach(k=>save(k));
-  refill();stat('Saved to your account');
+  refill();showOrphans();stat('Saved to your account');
  }catch(e){clearTimeout(to);stat('Saved on this device')}
 })();
 
@@ -523,7 +612,7 @@ const rChip=(r,btn)=>btn?`<button class="rb" data-f="r${r}" aria-pressed="false"
 const QBY={'open-lede':[1],'open-status':[6],'obj-intro':[1],'gen':[3],'gen-4':[3,6],'gen-intro':[3],'keep':[3],'cat':[3,4],'sign-oxford':[4,5],'sign-intro':[4,5],'read':[4,5],'without':[4],
  'old-intro':[3],'old-out':[3],'cmp':[2,3],'make-intro':[6],'steps':[2,6],'make-who':[6],'who':[2,6],'make-log':[6],'after-intro':[6],'fut':[3,6],
  'end-change':[1],'end-thesis':[1,2,3,4,5,6],'src-ai':[6]};
-const TBY={'cmp':['C'],'steps':['D','G'],'who':['J','M'],'fut':['K'],'end-thesis':['H'],'gen':[],'keep':['C'],'cat':['B'],'signals':['A','B']};
+const TBY={'pimg':[],'cmp':['C'],'steps':['D','G'],'who':['J','M'],'fut':['K'],'end-thesis':['H'],'gen':[],'keep':['C'],'cat':['B'],'signals':['A','B']};
 const look=(m,k)=>m[k]||m[k.replace(/-[^-]*$/,'')]||m[k.split('-')[0]]||[];
 /* the tag row a TA sees on each piece of writing */
 const tagrow=(qs,ts,rs,thr)=>`<div class="tags">${qs.length?qs.map(q=>qChip(q)).join(''):'<span class="qc q0">Whole project</span>'}${ts.map(l=>tChip(l)).join('')}${rs.map(r=>rChip(r)).join('')}${(thr||[]).map(x=>`<span class="mt">Thread: ${x}</span>`).join('')}</div>`;
@@ -584,6 +673,37 @@ const T={
 
  'after-intro':{t:'The ring outlasts its moment',w:'Say what the ring commemorates, and that its metal will outlive that moment. Label the futures below as Hypothetical.',r:[1],q:'Making-with, and what remains',tac:['What remains?'],thr:['Afterlife and discard']},
 
+ /* boxes that used to be the ring-dot panels, kept under their old names so your writing stays */
+ 'q-ontology':{qs:[1],t:'What the ring is',w:'Is the ring the metal band, or does it include the finger, the render, the school, the ceremony, the viewer?',
+  inc:['The ring first existed as a render approved on screen','What it is to different people: wearer, alum, scrap buyer'],r:[1],tac:['Open the black box','Total social fact']},
+ 'q-experience':{qs:[5,1],t:'The crest, and how the ring is felt',w:'Describe what the face shows, then how the ring feels and what scenes it stages.',
+  inc:['The crest: hound, scroll, motto <i>nec temere, nec timide</i>','Weight, temperature, fit, how it feels in private versus in public'],ev:['Weight in grams','Notes after a week of wearing it'],r:[1,3],tac:['Sense, think, feel, evaluate']},
+ 'q-time':{qs:[3],t:'Old and new on one object',w:'What is old on the ring (Roman numerals, the signet form) and what is new (3D modelling, mass customisation)? Why is the year in Roman numerals?',r:[1,2],tac:['Shock of the old']},
+ 'q-connection':{qs:[2],t:'The standards behind the ring',w:'What had to be standardised for the ring to exist: the crest, ring sizes, metal standards, the order form. Who controls the crest?',
+  ev:['Photo of the inside of the band','Appleby\'s rules on using its crest'],r:[2,3],tac:['Follow the connections','Open the black box']},
+ 'q-standpoint':{qs:[4],t:'The template and whose design it is',w:'The render carries someone else\'s initials (AF, MMXXII). What does that template show about whose design this is: yours, the school\'s, or the company\'s?',r:[2,5],tac:['Beware the hand of the designer','Empathy']},
+ 'q-making':{qs:[6],t:'The band and its metal',w:'Say what the band is made of, who made it, and what maintenance it needs.',ev:['Maker\'s specification sheet','Answer from the maker on metal origin or recycling'],r:[2,3,5],tac:['Making-with','Follow energy and elements']},
+/* new boxes for the ten questions */
+ 'q1-work':{qs:[1],t:'The work it performs',w:'List the jobs the ring does: commemorate, signal affiliation, display status, ornament, perhaps become an heirloom. Which did you intend, and which do others give it?',r:[1],tac:['Beware function']},
+ 'q1-absence':{qs:[1,4],t:'If it did not exist',w:'What would you have to do differently without the ring? Which objects, words or records would carry the same claims? Does the ring create a distinction or only make one easier to read?',
+  ex:'Do not assume that without the ring things would be more equal. Test it.',r:[1,6],tac:['Counterfactual absence']},
+ 'q2-features':{qs:[1,5],t:'Read the ring part by part',w:'Go through the face, crest, motto, initials, year, shoulders and band. For each: what it shows, and what it says about your identity, achievement or belonging.',
+  ev:['Close-up photos of each part','The school\'s account of its crest and motto'],ex:'Say the ring projects or displays identity, not that it reveals it (Ariella).',r:[1,3],tac:['Open the black box','Sense, think, feel, evaluate']},
+ 'q3-shift':{qs:[3],t:'From authority to affiliation',w:'Explain the shift itself: when and why did signets stop authenticating documents and marking families, and start marking schools and graduations?',
+  ev:['A source on the history of class and graduation rings that is not a ring company'],r:[1,2,3],tac:['Itinerary']},
+ 'q5-main':{qs:[4,3],t:'Wealth, class and family status',w:'How signet rings have signalled wealth and family status, with sourced examples, and how that meaning changes for inherited, bought and institutional rings.',
+  ex:'A crest does not prove nobility. Do not generalise about "families with signet rings" without evidence.',r:[3,6],thr:['Gender, class, and ethnicity']},
+ 'q6-main':{qs:[4],t:'Included and excluded',w:'Who has been represented by signet-ring traditions, and who has not: by class, gender, ethnicity, nationality, and access to schools like Appleby. Who can afford or recognise the ring?',
+  ev:['Sources on who historically wore signets','Who attends Appleby and what it costs, sourced'],r:[2,3,6],tac:['Empathy'],thr:['Gender, class, and ethnicity']},
+ 'q8-main':{qs:[6],t:'Materials, organisms, environments',w:'What the ring is made of, where that came from, and how the material shapes the ring: weight, tarnish, durability, value. Include the environments and organisms involved (mines, water, energy, the people and land around them), or say plainly what cannot be traced.',
+  ex:'Do not guess the metal\'s origin from its look.',r:[2,3],tac:['Follow energy and elements','Making-with'],thr:['Energy and materials','More-than-human relations']},
+ 'q9-wear':{qs:[5],t:'Wearing it',w:'When and where you wore it, how it felt, and how people reacted. How did your relationship with it change over time?',r:[1,3],tac:['Sense, think, feel, evaluate']},
+ 'q9-lost':{qs:[5,1],t:'Losing it',w:'What happened, and what changed when it was gone. What did you miss: the object, what it said, or what it marked?',
+  ex:'Losing it is a real-life version of "what if it did not exist". Say what that revealed.',r:[1,6],tac:['Counterfactual absence','What remains?']},
+ 'q9-replace':{qs:[1,6],t:'Replacing it',w:'How you replaced it: same maker, same design, same price? Is the replacement the same ring? Is the render on this page from the replacement order?',
+  ev:['Order records for both rings','Photos of both, if you have them'],r:[1,3,5],tac:['Open the black box','Itinerary']},
+ 'q10-main':{qs:[6,1],t:'When a ring leaves its owner',w:'What happens to an object\'s meaning when it is separated from its owner, inherited, replaced, or given new significance? Start from your lost ring: where might it be now, and what could it mean to whoever has it?',
+  r:[1,6],tac:['What remains?','Empathy'],thr:['Afterlife and discard']},
  'end-change':{t:'What changed in your understanding',w:'Return to the physical ring. How do you see it differently now than in your proposal?',r:[1,6]},
  'end-thesis':{t:'Thesis, tested',w:'Your thesis, revised by what you found. Draft to test against:',
   inc:['<i>A graduation signet ring is a material device for making affiliation visible. It borrows the authority of older seals and heraldry, and that borrowed authority lets a new, institutional object be read as inherited status.</i>'],
@@ -667,6 +787,7 @@ $('#keep').innerHTML=[
  ['Dropped','What it no longer does. Check: does the lettering read the right way round, so it would print backwards in wax?',[1,3]]
 ].map((k,i)=>`<div data-f="${fkeys([3],['C'],k[2])}">${tagrow([3],['C'],k[2])}<b>${k[0]}</b>${ed('keep-'+i,k[1])}</div>`).join('');
 
+$('#pimgs').innerHTML=imgBox('pimg-0')+imgBox('pimg-1');
 const CATS=[
  {k:'heir',t:'Inherited heirloom',s:'Documented family line',
   o:{t:'Write about this category',w:'What makes a ring a genuine heirloom: documented provenance, a known chain of owners. Why its look alone proves nothing.',ev:['An example with documented provenance (museum or auction record)'],r:[3]}},
@@ -783,7 +904,17 @@ document.querySelectorAll('.bar nav a').forEach(a=>{const s=document.querySelect
 /* ---------- section bar ---------- */
 const links=[...document.querySelectorAll('.bar a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('#top,#object,#genealogy,#sign,#old,#making,#afterlife,#contain,#sources').forEach(s=>io.observe(s));
+document.querySelectorAll('#top,#object,#genealogy,#social,#material,#personal,#contain,#sources').forEach(s=>io.observe(s));
+/* earlier writing that no longer has a box: shown, never dropped */
+const DYN=/^(cat|read|without|sig|fut)-|^(gimg|pimg)-|^stepk-/;
+function showOrphans(){
+ const on=new Set([...document.querySelectorAll('[data-key]')].map(x=>x.dataset.key));
+ const ks=Object.keys(S).filter(k=>S[k]&&S[k].trim()&&!on.has(k)&&!DYN.test(k));
+ const sec=$('#orphans');sec.hidden=!ks.length;
+ const list=$('#orphanlist');const have=new Set([...list.querySelectorAll('[data-key]')].map(x=>x.dataset.key));
+ ks.filter(k=>!have.has(k)).forEach(k=>list.insertAdjacentHTML('beforeend',`<div class="orph"><p class="kh ui">Saved as: ${esc(k)}</p>${ed(k,'(cleared)')}</div>`));
+}
+showOrphans();
 
 $('#prev').addEventListener('click',e=>{const on=document.body.classList.toggle('clean');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Back to editing':'Preview';layout()});
 arm(document);

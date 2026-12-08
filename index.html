@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Eleventh Thing: A Graduation Signet Ring</title>
-<meta name="claude:search" content="A fill-in template for an interactive digital essay that treats a graduation signet ring as an archaeological object for a design history course. It moves from an annotated board of the ring, where dots open panels on six questions, through a focused genealogy of seals and signets, readings of the ring as a public sign, a comparison of wax seals and digital credentials, the ring's making and materials, and its possible afterlives. Every section holds dashed slots saying what to write, what evidence to gather, and which rubric criterion it answers. Dark, restrained, editorial, like a museum research exhibition.">
+<meta name="claude:search" content="An editable fill-in template for an interactive digital essay that treats a graduation signet ring as an archaeological object for a design history course. It moves from an annotated board of the ring, where dots open panels on six questions, through a focused genealogy of seals and signets, readings of the ring as a public sign, a comparison of wax seals and digital credentials, the ring's making and materials, and its possible afterlives. Every section holds slots the student types into, saying what to write, what evidence to gather, and which rubric criterion it answers; a preview hides the prompts. Dark, restrained, editorial, like a museum research exhibition.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a research exhibition, not a jewellery advert: restrained, close-looking, honest about what is not known.
-   IDEA: an archaeologist's object file: the annotated specimen board from the Figma frame, then the file's sections, each section a set of fill-in slots tied to the rubric.
+   IDEA: an archaeologist's object file: the annotated specimen board from the Figma frame, then the file's sections, each section a set of editable slots tied to the rubric.
    PICTURE: the ring's five views stacked on a centre line, with dots and arrows out to panels (the person's own Figma design).
    COLOUR and TYPE: #181818 ground, silver greys, #d9d9d9 panels, white arrows; six rubric colours; dashed slots mark what to write. Newsreader for reading, Inter for labels.
    LAYOUT: one long vertical scroll, sections of 680px reading measure, the ring board full width; a section bar along the top. */
@@ -194,17 +194,49 @@ body.focus .rb:not(.hit){opacity:.35}
 body.focus [data-r]:not(.hit){opacity:.28}
 .rnote{margin:12px 0 0}.rnote .rb{margin-left:4px}
 .cmp caption .rb{margin-left:4px}
+/* editable slots */
+.ed{display:block;min-height:3.2em;margin:10px 0 2px;padding:10px 12px;border-radius:10px;background:#111;border:1px solid #3a3a3a;color:var(--ink);font:17px/1.55 Newsreader,Georgia,serif;white-space:pre-wrap;cursor:text;outline:none}
+.ed:focus{border-color:#cfcfcb;box-shadow:0 0 0 3px #ffffff1f}
+.ed:empty::before{content:attr(data-ph);color:#77776f;font-style:italic;pointer-events:none}
+.ed.inl{display:inline;min-height:0;margin:0;padding:0 2px;background:none;border:0;border-bottom:1px dashed #666;border-radius:0;font:inherit;color:inherit;white-space:normal}
+.ed.inl:focus{box-shadow:none;border-bottom-color:#fff}
+.ed.inl:empty::before{color:#8d8d89}
+.out{display:none}
+.tpl.light .ed:not(.inl),.catout .ed:not(.inl){background:#fff;border-color:#a9a9a6;color:#151515}
+.tpl.light .ed:empty::before{color:#6f6f6a}
+.keep .ed,.who .ed,.futout .ed,.steps .ed,.cmp .ed{font-size:16px;min-height:2.6em;padding:8px 10px;margin:4px 0 0}
+.steps .ed{font:15px/1.5 Inter,sans-serif}
+.cmp .ed{font:15px/1.5 Inter,sans-serif;background:transparent}
+.signals li .ed.inl{border-bottom:0}
+.who .wh{break-inside:avoid;margin:0 0 14px}.who .wh b{font:600 15px Inter,sans-serif;display:block}
+.st{cursor:pointer;background:none;color:var(--ink)}
+.st.none{--c:transparent;border-style:dashed}
+.tools{position:fixed;right:max(2vw,12px);bottom:max(2vw,12px);z-index:30;display:flex;align-items:center;gap:10px;background:#0f0f0fe6;border:1px solid #3a3a3a;border-radius:999px;padding:6px 6px 6px 16px;font-size:13px;color:var(--mute);backdrop-filter:blur(8px)}
+.tools button{min-height:36px;padding:0 16px;border-radius:999px;border:0;background:#d9d9d9;color:#111;font:600 14px Inter,sans-serif;cursor:pointer}
+/* preview: hide the prompts, show only what you wrote */
+.clean .ed,.clean #guide,.clean .rnote,.clean .cmp caption,.clean .tpl>:not(.out),.clean p.note,.clean .tpl .meta{display:none!important}
+.clean .out{display:block}.clean .out.inl{display:inline}
+.clean .tpl{border:0;background:none;padding:0;margin:0 0 6px}
+.clean .tpl.light{background:none}
+.clean .out p{margin:0 0 14px;font:18px/1.6 Newsreader,Georgia,serif}
+.clean .hero .out p{font-size:22px;line-height:1.5}
+.clean .panel .out p,.clean .catout .out p{font:14px/1.55 Inter,sans-serif}
+.clean .keep .out p,.clean .who .out p,.clean .futout .out p,.clean .steps .out p,.clean .cmp .out p{font-size:16px;margin:0}
+.clean .hd .out:empty::before{content:"(headline)";color:#555}
+.clean .st.none{display:none}
+@media(max-width:699px){.tools{left:12px;right:12px;justify-content:space-between}}
 </style>
 </head>
 <body>
 <header class="bar"><nav class="ui" aria-label="Sections">
  <a href="#top">The signet</a><a href="#object">I. The object</a><a href="#genealogy">II. Genealogy</a><a href="#sign">III. A public sign</a><a href="#old">IV. Old and new</a><a href="#making">V. Making-with</a><a href="#afterlife">VI. Afterlife</a><a href="#contain">What it contains</a><a href="#sources">Sources</a>
 </nav></header>
+<div class="tools ui"><span id="savestat" aria-live="polite">Saved on this device</span><button id="prev" type="button" aria-pressed="false">Preview</button></div>
 
 <section class="hero" id="top">
  <div>
   <p class="kick">CLASSICS 151 · The eleventh thing · Template</p>
-  <h1 class="slot">[Your opening question]</h1>
+  <h1 class="hd" data-ed="h-1" data-ph="[Your opening question]"></h1>
   <div class="tpl" data-t="open-q"></div>
   <div class="tpl" data-t="open-lede"></div>
   <div class="tpl" data-t="open-status"></div>
@@ -217,12 +249,12 @@ body.focus [data-r]:not(.hit){opacity:.28}
   <div class="guide">
    <div>
     <p class="kick">How to use this template</p>
-    <p>Every dashed box is a slot to fill. Each one says what to write, what evidence to gather, and which part of the rubric it answers. Press a rubric item to highlight every slot that addresses it, so you can check that nothing is thin.</p>
+    <p>Click any grey text or white box and type. Your writing saves as you go. Each dashed box says what to write, what evidence to gather, and which part of the rubric it answers. Press a rubric item to highlight every slot that addresses it. Press Preview to see the page without the prompts.</p>
     <ul class="legend ui" id="legend"></ul>
    </div>
    <div>
     <p class="kick">Tag every claim you write</p>
-    <p class="note" style="margin-bottom:10px">Put one of these after each claim, so readers can see what is evidence and what is argument. This answers R3 directly.</p>
+    <p class="note" style="margin-bottom:10px">Type one in square brackets after a claim, like <b>[Observed]</b> or <b>[Sourced]</b>. Preview turns it into a tag, so readers can see what is evidence and what is argument. This answers R3 directly.</p>
     <ul class="evkey ui">
      <li><span class="ev obs">Observed</span> You saw, measured or experienced it</li>
      <li><span class="ev src">Sourced</span> A cited source says so</li>
@@ -238,7 +270,7 @@ body.focus [data-r]:not(.hit){opacity:.28}
 <section class="sec" id="object" style="padding-bottom:0">
  <div class="col">
   <p class="kick">I. What is the object?</p>
-  <h2 class="slot">[Section headline: a claim about where the ring ends]</h2>
+  <h2 class="hd" data-ed="h-2" data-ph="[Section headline: a claim about where the ring ends]"></h2>
   <div class="tpl" data-t="obj-intro"></div>
   <p class="note">Click a dot. Each panel is a slot for one of the course's six questions, placed at the part of the ring where it is easiest to ask.</p>
  </div>
@@ -248,7 +280,7 @@ body.focus [data-r]:not(.hit){opacity:.28}
 <section class="sec" id="genealogy">
  <div class="col">
   <p class="kick">II. A focused genealogy</p>
-  <h2 class="slot">[Section headline: which practices your ring borrows from]</h2>
+  <h2 class="hd" data-ed="h-3" data-ph="[Section headline: which practices your ring borrows from]"></h2>
   <div class="tpl" data-t="gen-intro"></div>
   <ol class="time" id="time"></ol>
   <div class="keep" id="keep"></div>
@@ -262,7 +294,7 @@ body.focus [data-r]:not(.hit){opacity:.28}
 <section class="sec" id="sign">
  <div class="col">
   <p class="kick">III. The ring as a public sign</p>
-  <h2 class="slot">[Section headline: the ring projects a claim that others read]</h2>
+  <h2 class="hd" data-ed="h-4" data-ph="[Section headline: the ring projects a claim that others read]"></h2>
   <div class="tpl" data-t="sign-oxford"></div>
   <div class="tpl" data-t="sign-intro"></div>
  </div>
@@ -275,7 +307,7 @@ body.focus [data-r]:not(.hit){opacity:.28}
 <section class="sec" id="old">
  <div class="col">
   <p class="kick">IV. Old technology, new systems</p>
-  <h2 class="slot">[Section headline: what the old technology still does, or no longer does]</h2>
+  <h2 class="hd" data-ed="h-5" data-ph="[Section headline: what the old technology still does, or no longer does]"></h2>
   <div class="tpl" data-t="old-intro"></div>
  </div>
  <div class="wide">
@@ -289,7 +321,7 @@ body.focus [data-r]:not(.hit){opacity:.28}
 <section class="sec" id="making">
  <div class="col">
   <p class="kick">V. How the ring is made, and with whom</p>
-  <h2 class="slot">[Section headline: what the finished ring hides]</h2>
+  <h2 class="hd" data-ed="h-6" data-ph="[Section headline: what the finished ring hides]"></h2>
   <div class="tpl" data-t="make-intro"></div>
   <ol class="steps ui" id="steps" data-r="1 3"></ol>
   <p class="rnote note" data-r="1 3">For each step: what happened, your evidence, and a Known or Unknown tag. <span class="rb r1">R1</span><span class="rb r3">R3</span></p>
@@ -305,7 +337,7 @@ body.focus [data-r]:not(.hit){opacity:.28}
 <section class="sec" id="afterlife">
  <div class="col">
   <p class="kick">VI. The afterlife</p>
-  <h2 class="slot">[Section headline: what outlasts the moment the ring marks]</h2>
+  <h2 class="hd" data-ed="h-7" data-ph="[Section headline: what outlasts the moment the ring marks]"></h2>
   <div class="tpl" data-t="after-intro"></div>
   <div class="fut ui" id="fut"></div>
   <div class="futout" id="futout" aria-live="polite" data-r="1 6"></div>
@@ -336,6 +368,66 @@ let focusK=null;
 const $=s=>document.querySelector(s);
 const ev=(k,t)=>`<span class="ev ${k}">${t||{obs:'Observed',src:'Sourced',int:'Interpretation',hyp:'Hypothetical',unk:'Unknown'}[k]}</span>`;
 
+/* ---------- your writing: kept in S, cached on this device, saved to your account ---------- */
+const S={};
+const LS='ring11:';
+try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(LS))S[k.slice(LS.length)]=localStorage.getItem(k)}}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TAGS={observed:'obs',sourced:'src',interpretation:'int',hypothetical:'hyp',unknown:'unk'};
+const rich=(t,inl)=>{const h=esc(t).replace(/\[(observed|sourced|interpretation|hypothetical|unknown)\]/gi,(m,w)=>ev(TAGS[w.toLowerCase()],w[0].toUpperCase()+w.slice(1).toLowerCase()));
+ return inl?h:h.split(/\n\s*\n/).filter(x=>x.trim()).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('')};
+/* ed(key, placeholder, inline?) is one editable slot; .out is its preview */
+const ed=(k,ph,inl)=>{const tg=inl?'span':'div';return `<${tg} class="ed${inl?' inl':''}" data-key="${k}" data-ph="${esc(ph)}" role="textbox" aria-label="${esc(ph)}"${inl?'':' aria-multiline="true"'}>${esc(S[k]||'')}</${tg}><${tg} class="out${inl?' inl':''}" data-for="${k}">${rich(S[k]||'',inl)}</${tg}>`};
+const pt=(()=>{const d=document.createElement('div');try{d.contentEditable='plaintext-only';return d.contentEditable==='plaintext-only'}catch(e){return false}})();
+const arm=root=>root.querySelectorAll('.ed:not([contenteditable])').forEach(el=>{el.contentEditable=pt?'plaintext-only':'true';el.spellcheck=true});
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches('.ed'))arm(n.parentNode);else arm(n)}}))).observe(document.body,{childList:true,subtree:true});
+const outFor=k=>document.querySelectorAll(`.out[data-for="${k}"]`);
+function putText(k,v){
+ S[k]=v;try{v?localStorage.setItem(LS+k,v):localStorage.removeItem(LS+k)}catch(e){}
+ outFor(k).forEach(o=>o.innerHTML=rich(v,o.classList.contains('inl')));
+ queueSave(k);
+}
+document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('.ed');if(!el)return;
+ let v=el.innerText.replace(/ /g,' ');if(!v.trim()){v='';el.innerHTML=''}
+ putText(el.dataset.key,el.classList.contains('inl')?v.replace(/\n/g,' '):v)});
+document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.ed.inl');if(el&&e.key==='Enter'){e.preventDefault();el.blur()}});
+document.addEventListener('paste',e=>{const el=e.target.closest&&e.target.closest('.ed');if(!el||pt)return;e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
+function refill(){
+ document.querySelectorAll('.ed').forEach(el=>{if(el!==document.activeElement)el.textContent=S[el.dataset.key]||''});
+ document.querySelectorAll('.out').forEach(o=>o.innerHTML=rich(S[o.dataset.for]||'',o.classList.contains('inl')));
+ document.querySelectorAll('.st').forEach(paintSt);
+}
+/* saving: one document per slot, in your private space */
+let db=null,uid=null;const timers={},busy={},again={};
+const stat=t=>{const s=$('#savestat');if(s)s.textContent=t};
+function queueSave(k){clearTimeout(timers[k]);stat(db?'Saving…':'Saved on this device');timers[k]=setTimeout(()=>save(k),700)}
+async function save(k){
+ if(!db||!uid)return;
+ if(busy[k]){again[k]=true;return}
+ busy[k]=true;
+ try{await db.collection('data/users/'+uid).doc(k).set({t:S[k]||'',at:Date.now()});stat('Saved to your account')}
+ catch(e){stat('Not saved to your account. Kept on this device.')}
+ busy[k]=false;if(again[k]){again[k]=false;save(k)}
+}
+(async()=>{
+ const to=setTimeout(()=>stat('Saved on this device'),10000);
+ try{
+  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+  if(!d||!u){clearTimeout(to);stat('Saved on this device');return}
+  const id=await u.id();if(!id){clearTimeout(to);stat('Saved on this device');return}
+  const snap=await d.collection('data/users/'+id).get();
+  clearTimeout(to);
+  const remote={};snap.docs.forEach(x=>{const v=x.data();if(v&&typeof v.t==='string')remote[x.id]=v.t});
+  db=d;uid=id;
+  /* the account copy wins; anything only on this device is uploaded */
+  const local=Object.keys(S);
+  Object.assign(S,remote);
+  try{Object.entries(remote).forEach(([k,v])=>v?localStorage.setItem(LS+k,v):localStorage.removeItem(LS+k))}catch(e){}
+  local.filter(k=>!(k in remote)&&S[k]).forEach(k=>save(k));
+  refill();stat('Saved to your account');
+ }catch(e){clearTimeout(to);stat('Saved on this device')}
+})();
+
 /* ---------- rubric: the teaching team's evaluative questions ---------- */
 const RUB={
  1:'Taken apart, not just described',
@@ -349,12 +441,13 @@ $('#legend').innerHTML=Object.entries(RUB).map(([k,t])=>`<li><button data-k="${k
 
 /* A slot: t title, w what to write, inc what to include, ev evidence to gather,
    r rubric items, q course question, tac tactics, thr course threads, ex a short example of the kind of sentence */
-const tpl=(o,light)=>`<div class="tpl${light?' light':''}" data-r="${(o.r||[]).join(' ')}">
+const tpl=(o,light,key)=>`<div class="tpl${light?' light':''}" data-r="${(o.r||[]).join(' ')}">
  <p class="tl">${o.t}</p>
  ${o.w?`<p class="w">${o.w}</p>`:''}
  ${o.inc?`<p class="h">Include</p><ul>${o.inc.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  ${o.ev?`<p class="h">Evidence to gather</p><ul>${o.ev.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  ${o.ex?`<p class="h">Watch out</p><p class="w">${o.ex}</p>`:''}
+ ${ed(key,o.ph||'Write here. Tag claims like [Observed] or [Sourced].')}
  <div class="meta">${(o.r||[]).map(k=>`<span class="rb r${k}" title="${RUB[k]}">R${k} · ${RUB[k]}</span>`).join('')}
  ${o.q?`<span class="mt">Question: ${o.q}</span>`:''}${(o.tac||[]).map(x=>`<span class="mt">Tactic: ${x}</span>`).join('')}${(o.thr||[]).map(x=>`<span class="mt">Thread: ${x}</span>`).join('')}</div>
 </div>`;
@@ -411,7 +504,8 @@ const T={
   inc:['Claude (Anthropic): built this site template and drafted prompts; say what you kept, changed or rejected'],r:[5]},
  'src-images':{t:'Image credits',w:'Where each image came from and whether you have permission to use it.',inc:['Ring renders: source, maker, framed in your Figma file'],r:[3,5]}
 };
-document.querySelectorAll('.tpl[data-t]').forEach(el=>{el.outerHTML=tpl(T[el.dataset.t])});
+document.querySelectorAll('.tpl[data-t]').forEach(el=>{el.outerHTML=tpl(T[el.dataset.t],false,el.dataset.t)});
+document.querySelectorAll('[data-ed]').forEach(h=>{h.innerHTML=ed(h.dataset.ed,h.dataset.ph,true)});
 
 /* ---------- I. ring board, laid out from the Figma frame (1391 wide) ---------- */
 const RINGS=[
@@ -462,7 +556,7 @@ Q.forEach(d=>{
  document.getElementById('r-'+r.id).appendChild(b);
 });
 const panelHTML=d=>`<div class="k"><span class="lens">${d.n} · ${d.lens}</span><button class="x" data-close aria-label="Close">×</button></div>
- <h3>${d.q}</h3>${tpl(Object.assign({q:d.lens},d.s),true)}`;
+ <h3>${d.q}</h3>${tpl(Object.assign({q:d.lens},d.s),true,'q-'+d.id)}`;
 function layout(anim){
  const W=frame.clientWidth,one=narrow();
  const sc=one?Math.min(1,W*.4/179):1;
@@ -514,12 +608,12 @@ const TIME=[
  ['[Optional]','Practice 4: the class ring','Where the class ring tradition comes from. Be sceptical of origin stories repeated by ring companies.',['An independent source, not a ring company website'],[3]],
  ['2023','My ring','Which of the practices above your ring retains, and which choices were yours.',['Your order and design records'],[1,5]]
 ];
-$('#time').innerHTML=TIME.map(t=>`<li><p class="when">${t[0]}</p><h3>${t[1]}</h3>${tpl({t:'This practice',w:t[2],ev:t[3],r:t[4]})}</li>`).join('');
+$('#time').innerHTML=TIME.map((t,i)=>`<li><p class="when">${ed('gen-when-'+i,t[0],true)}</p><h3>${ed('gen-title-'+i,t[1],true)}</h3>${tpl({t:'This practice',w:t[2],ev:t[3],r:t[4]},false,'gen-'+i)}</li>`).join('');
 $('#keep').innerHTML=[
  ['Retained','What the ring keeps from older signets (e.g. an engraved face, a crest for a group).',[1]],
  ['Adapted','What it changes (e.g. institutional emblem instead of family; initials and year personalise a template).',[1]],
  ['Dropped','What it no longer does. Check: does the lettering read the right way round, so it would print backwards in wax?',[1,3]]
-].map(k=>`<div data-r="${k[2].join(' ')}"><b>${k[0]}</b><p class="w">${k[1]}</p><div class="meta">${k[2].map(r=>`<span class="rb r${r}">R${r}</span>`).join('')}</div></div>`).join('');
+].map((k,i)=>`<div data-r="${k[2].join(' ')}"><b>${k[0]}</b>${ed('keep-'+i,k[1])}<div class="meta">${k[2].map(r=>`<span class="rb r${r}">R${r}</span>`).join('')}</div></div>`).join('');
 
 const CATS=[
  {k:'heir',t:'Inherited heirloom',s:'Documented family line',
@@ -533,7 +627,7 @@ const CATS=[
 ];
 const cats=$('#cats'),catout=$('#catout');
 cats.innerHTML=CATS.map(c=>`<button data-k="${c.k}" aria-pressed="false">${c.t}<small>${c.s}</small></button>`).join('');
-const showCat=k=>{const c=CATS.find(x=>x.k===k);cats.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));catout.innerHTML=tpl(c.o,true);applyFocus()};
+const showCat=k=>{const c=CATS.find(x=>x.k===k);cats.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));catout.innerHTML=tpl(c.o,true,'cat-'+k);applyFocus()};
 cats.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showCat(b.dataset.k)});
 showCat('mine');
 
@@ -551,9 +645,9 @@ function showReader(){
  const r=READERS.find(x=>x.k===reader);
  readers.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===reader));
  scene.classList.toggle('noring',noring);
- scene.innerHTML=`<div>${tpl({t:'How they might read it',w:r.r,inc:['Tag as Hypothetical, or as Observed if from a real conversation','What they need to know: '+r.need],r:[3,6],tac:['Empathy']})}
-  ${noring?tpl({t:'Without the ring',w:r.without,r:[1,6],tac:['Counterfactual absence']}):`<p class="note">Take the ring away to see the counterfactual slot.</p>`}</div>
-  <div><p class="lab">Signals in the scene</p><ul class="signals ui">${r.sig.map((s,i)=>`<li class="${i===0?'sigring':''}">${s}</li>`).join('')}</ul>
+ scene.innerHTML=`<div>${tpl({t:'How they might read it',w:r.r,inc:['Tag as [Hypothetical], or [Observed] if from a real conversation','What they need to know: '+r.need],r:[3,6],tac:['Empathy']},false,'read-'+r.k)}
+  ${noring?tpl({t:'Without the ring',w:r.without,r:[1,6],tac:['Counterfactual absence']},false,'without-'+r.k):`<p class="note">Take the ring away to see the counterfactual slot.</p>`}</div>
+  <div><p class="lab">Signals in the scene</p><ul class="signals ui">${r.sig.map((s,i)=>`<li class="${i===0?'sigring':''}">${ed('sig-'+r.k+'-'+i,s,true)}</li>`).join('')}</ul>
   <button class="tgl ui" id="tgl" aria-pressed="${noring}" style="margin-top:8px;width:100%">${noring?'Put the ring back':'Take the ring away'}</button></div>`;
  applyFocus();
 }
@@ -570,7 +664,8 @@ const CMP=[
  ['How they coexist now','[How Appleby records your graduation: paper, digital, both?]','','[What job the ring still does]']
 ];
 const H=['','Signet and wax seal','Digital signature or credential','Where my ring sits'];
-$('#cmp').innerHTML=`<thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${CMP.map(r=>`<tr><th>${r[0]}</th>${r[2]===''?`<td data-l="${H[1]}" colspan="2" class="w">${r[1]}</td>`:`<td data-l="${H[1]}" class="w">${r[1]}</td><td data-l="${H[2]}" class="w">${r[2]}</td>`}<td data-l="${H[3]}" class="w">${r[3]}</td></tr>`).join('')}</tbody>
+const ck=(r,c)=>'cmp-'+r+'-'+c;
+$('#cmp').innerHTML=`<thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${CMP.map((r,ri)=>`<tr><th>${r[0]}</th>${r[2]===''?`<td data-l="${H[1]}" colspan="2">${ed(ck(ri,1),r[1])}</td>`:`<td data-l="${H[1]}">${ed(ck(ri,1),r[1])}</td><td data-l="${H[2]}">${ed(ck(ri,2),r[2])}</td>`}<td data-l="${H[3]}">${ed(ck(ri,3),r[3])}</td></tr>`).join('')}</tbody>
 <caption class="note">Each cell needs a source or a tag. Rubric: <span class="rb r1">R1</span><span class="rb r2">R2</span><span class="rb r3">R3</span></caption>`;
 
 /* ---------- V. itinerary and ledger slots ---------- */
@@ -585,7 +680,12 @@ const STEPS=[
  ['Wearing and reading','Where you wear it and what people say.'],
  ['Maintenance','Cleaning, polishing, resizing.']
 ];
-$('#steps').innerHTML=STEPS.map(s=>`<li><div><b>${s[0]}</b><p class="w">${s[1]}</p></div><span class="ev unk">Mark: Known / Unknown</span></li>`).join('');
+const ST=['','obs','unk','hyp'],STN={'':'Set status',obs:'Known',unk:'Unknown',hyp:'Hypothetical'};
+function paintSt(b){const v=S[b.dataset.key]||'';b.className='st ev '+(v||'none');b.textContent=STN[v];b.setAttribute('aria-label',b.closest('li').querySelector('b').textContent+': '+STN[v])}
+$('#steps').innerHTML=STEPS.map((s,i)=>`<li><div><b>${s[0]}</b>${ed('step-'+i,s[1])}</div><button class="st ev" data-key="stepk-${i}" type="button"></button></li>`).join('');
+document.querySelectorAll('.st').forEach(paintSt);
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const v=S[b.dataset.key]||'';const n=ST[(ST.indexOf(v)+1)%ST.length];
+ S[b.dataset.key]=n;try{n?localStorage.setItem(LS+b.dataset.key,n):localStorage.removeItem(LS+b.dataset.key)}catch(x){}paintSt(b);queueSave(b.dataset.key)});
 $('#who').innerHTML=[
  ['Appleby College','Owns the crest. Does it license rings to one company?'],
  ['The ring company','Name, location, who works there.'],
@@ -594,14 +694,14 @@ $('#who').innerHTML=[
  ['The metal','What it is, where from, recycled or mined.'],
  ['Me','What you actually chose.'],
  ['AI tools','What Claude or other tools did.']
-].map(w=>`<p><b>${w[0]}</b><span class="w">${w[1]}</span></p>`).join('');
+].map((w,i)=>`<div class="wh"><b>${w[0]}</b>${ed('who-'+i,w[1])}</div>`).join('');
 
 /* ---------- VI. future slots ---------- */
 const FUT=[['worn','Worn daily'],['drawer','Kept in a drawer'],['resized','Resized or repaired'],['inherited','Inherited'],['resold','Resold'],['melted','Melted down']];
 const fut=$('#fut'),futout=$('#futout');
 fut.innerHTML=FUT.map(f=>`<button data-k="${f[0]}" aria-pressed="false">${f[1]}</button>`).join('');
 const showFut=k=>{const f=FUT.find(x=>x[0]===k);fut.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
- futout.innerHTML=`<div><b>What remains of its meaning</b><p class="w">If it is ${f[1].toLowerCase()}, what happens to what it commemorates?</p></div><div><b>What remains of the material</b><p class="w">What happens to the metal, finish and engraving?</p></div><div><b>Who does the work</b><p class="w">Whose labour or care does this future need?</p></div>`};
+ futout.innerHTML=`<div><b>What remains of its meaning</b>${ed('fut-'+k+'-m','If it is '+f[1].toLowerCase()+', what happens to what it commemorates?')}</div><div><b>What remains of the material</b>${ed('fut-'+k+'-x','What happens to the metal, finish and engraving?')}</div><div><b>Who does the work</b>${ed('fut-'+k+'-w','Whose labour or care does this future need?')}</div>`};
 fut.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showFut(b.dataset.k)});
 showFut('worn');
 
@@ -621,6 +721,8 @@ const links=[...document.querySelectorAll('.bar a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('#top,#object,#genealogy,#sign,#old,#making,#afterlife,#contain,#sources').forEach(s=>io.observe(s));
 
+$('#prev').addEventListener('click',e=>{const on=document.body.classList.toggle('clean');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Back to editing':'Preview';layout()});
+arm(document);
 layout();
 if(!narrow()){open.right='experience';open.left='connection';layout()}
 }

@@ -222,7 +222,9 @@ document.querySelectorAll('#top,#object,#genealogy,#social,#personal,#ai,#source
    Your edits are saved in this page's shared data, so everyone who opens the link sees them.
    Only the owner and editors see the Edit button, and only once the saved edits have loaded. */
 const blocks=[];
+document.querySelectorAll('.bar a').forEach((el,i)=>{el.dataset.k='nav-'+i;blocks.push(el)});
 document.querySelectorAll('section[id],footer[id]').forEach(sec=>{
+ sec.querySelectorAll('.qn').forEach((el,i)=>{el.dataset.k=sec.id+'-qn-'+i;blocks.push(el)});
  sec.querySelectorAll('.kick,h1,.lede,.num,h2,h3,p,figcaption,.refs li').forEach((el,i)=>{
   if(el.closest('.refs li')&&el.tagName!=='LI')return;
   el.dataset.k=sec.id+'-'+i;blocks.push(el);
@@ -279,7 +281,7 @@ document.addEventListener('paste',e=>{
  e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));
 });
 /* while editing, clicking a link places the cursor instead of jumping away */
-document.addEventListener('click',e=>{if(editing&&e.target.closest('[data-k] a'))e.preventDefault()},true);
+document.addEventListener('click',e=>{if(editing&&e.target.closest('[data-k] a,a[data-k]'))e.preventDefault()},true);
 
 btn.addEventListener('click',()=>{
  editing=!editing;document.body.classList.toggle('editing',editing);
